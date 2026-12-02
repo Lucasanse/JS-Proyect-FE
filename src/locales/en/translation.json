@@ -19,7 +19,6 @@
     "menuUsuario": "User menu",
     "misPresupuestos": "My quotes",
     "misFavoritos": "My favorites",
-
     "preferencias": "Preferences",
     "moneda": "Currency"
   },
@@ -1147,5 +1146,14 @@
     "vacioTitulo": "You don't have any favorite products yet",
     "vacioTexto": "Save the products you're interested in from the catalog to view them here.",
     "irCatalogo": "Explore catalog"
+  },
+  "visor": {
+    "titulo": "Product image",
+    "ampliar": "Enlarge image",
+    "acercar": "Zoom in",
+    "alejar": "Zoom out",
+    "restablecer": "Original size",
+    "cerrar": "Close",
+    "ayuda": "Mouse wheel, pinch or double-click to zoom · Drag to move · Esc to close"
   }
 }

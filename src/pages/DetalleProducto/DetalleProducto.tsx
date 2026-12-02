@@ -12,6 +12,7 @@ import {
 import { useVersionCatalogo } from "../../services/catalogoEventos";
 import { ContenedorCompraUnidad } from "../../components/Comprar/ComprarUnidad.tsx";
 import { useFavoritos } from "../../hooks/useFavoritos.ts";
+import { ImagenAmpliable } from "../../components/ImagenProducto/ImagenAmpliable";
 
 export default function Detalles() {
   const { id } = useParams<{ id: string }>();
@@ -209,36 +210,18 @@ export default function Detalles() {
       {/* Tarjeta Principal: Imagen + Compra */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm">
         {/* Columna Izquierda: Imagen del Producto */}
-        <div className="lg:col-span-6 flex items-center justify-center bg-slate-50 rounded-xl p-8 border border-slate-100 relative min-h-85">
+        <div className="lg:col-span-6 flex aspect-square max-h-[32rem] w-full items-center justify-center bg-white rounded-xl p-6 border border-slate-100 relative">
           {producto.esComponentePC && (
             <span className="absolute top-4 left-4 bg-slate-900 text-white text-xs font-semibold px-3 py-1 rounded-full z-10 tracking-wide uppercase">
               {producto.tipoComponente}
             </span>
           )}
 
-          {producto.imagenUrl ? (
-            <img
-              src={producto.imagenUrl}
-              alt={producto.nombre}
-              className="max-h-80 w-auto object-contain transition-transform duration-300 hover:scale-105 overflow-hidden"
-            />
-          ) : (
-            <div className="text-center text-slate-400 overflow-hidden">
-              <svg
-                className="w-16 h-16 mx-auto mb-2 stroke-1"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-              </svg>
-              <span className="text-sm">{t("detalle.sinImagen")}</span>
-            </div>
-          )}
+          <ImagenAmpliable
+            src={producto.imagenUrl}
+            alt={producto.nombre}
+            className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+          />
         </div>
 
         {/* Columna Derecha: Info Comercial y Acciones */}

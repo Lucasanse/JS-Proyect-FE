@@ -144,7 +144,8 @@ function validar(c: Campos, valores: Valores, tipo: TipoComponente | undefined, 
   if (!c.stock.trim()) e.stock = obligatorio;
   else if (!Number.isInteger(stock) || stock < 0) e.stock = t("admin.form.stockInvalido");
 
-  if (c.imagenUrl.trim() && !/^https?:\/\/\S+$/i.test(c.imagenUrl.trim())) {
+  // URL externa o imagen guardada en el BE (/uploads/imagenes/..., las del seed y las que se suben)
+  if (c.imagenUrl.trim() && !/^(https?:\/\/\S+|\/uploads\/imagenes\/[\w.-]+)$/i.test(c.imagenUrl.trim())) {
     e.imagenUrl = t("admin.form.urlInvalida");
   }
 

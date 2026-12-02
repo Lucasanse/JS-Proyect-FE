@@ -1150,5 +1150,14 @@
     "vacioTitulo": "Todavía no tenés productos favoritos",
     "vacioTexto": "Guardá los productos que te interesen desde el catálogo para verlos acá.",
     "irCatalogo": "Explorar catálogo"
+  },
+  "visor": {
+    "titulo": "Imagen del producto",
+    "ampliar": "Ampliar imagen",
+    "acercar": "Acercar",
+    "alejar": "Alejar",
+    "restablecer": "Tamaño original",
+    "cerrar": "Cerrar",
+    "ayuda": "Rueda del mouse, pellizco o doble clic para hacer zoom · Arrastrá para mover · Esc para cerrar"
   }
 }
