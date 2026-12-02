@@ -5,6 +5,7 @@ import type { ProductoResumen } from "../../services/productos";
 import { useSession } from "../../services/auth-client";
 import Precio from "../Precio/Precio";
 import { useCarrito } from "../CarritoProvider/carritoContext";
+import { ImagenProducto } from "../../components/ImagenProducto/ImagenProducto";
 
 interface Props {
   producto: ProductoResumen;
@@ -60,16 +61,12 @@ export default function ProductoCard({
     // En celular van 2 por fila: menos padding y textos un poco más chicos; el zoom al pasar el mouse solo desde sm.
     <article className="relative flex min-w-0 flex-col gap-2 rounded-xl border border-line bg-surface p-2 shadow-sm transition duration-200 sm:gap-3 sm:p-3 sm:hover:z-20 sm:hover:scale-105 sm:hover:shadow-lg">
       <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-surface">
-        {producto.imagenUrl ? (
-          <img
-            src={producto.imagenUrl}
-            alt={producto.nombre}
-            loading="lazy"
-            className="h-full w-full object-contain"
-          />
-        ) : (
-          <span className="text-sm text-muted">{t("card.sinImagen")}</span>
-        )}
+        <ImagenProducto
+          src={producto.imagenUrl}
+          alt={producto.nombre}
+          loading="lazy"
+          className="h-full w-full object-contain"
+        />
         <button
           type="button"
           aria-label={

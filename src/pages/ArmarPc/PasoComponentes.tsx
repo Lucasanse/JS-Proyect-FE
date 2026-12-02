@@ -16,6 +16,7 @@ import {
 import { especificacionDe, plataformaDe, useTextosArmador } from "./textosArmador";
 import VistaProducto, { BadgePlataforma } from "./VistaProducto";
 import type { Seleccion } from "./ArmarPc";
+import { ImagenProducto } from "../../components/ImagenProducto/ImagenProducto";
 
 interface Props {
   tipo: TipoArmador;
@@ -225,16 +226,11 @@ export function TarjetaProducto({
         title={t("armarPc.verDetalle", { nombre: producto.nombre })}
         className="group relative flex h-16 w-16 shrink-0 cursor-zoom-in items-center justify-center overflow-hidden rounded-md border border-line bg-surface transition-shadow hover:border-primary hover:shadow-md"
       >
-        {producto.imagenUrl ? (
-          <img
-            src={producto.imagenUrl}
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-contain p-1 transition-transform group-hover:scale-110"
-          />
-        ) : (
-          <span className="text-[10px] text-muted">{t("card.sinImagen")}</span>
-        )}
+        <ImagenProducto
+          src={producto.imagenUrl}
+          loading="lazy"
+          className="h-full w-full object-contain p-1 transition-transform group-hover:scale-110"
+        />
         <span className="absolute right-0.5 bottom-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-ink/70 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
           <svg aria-hidden viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
             <circle cx="11" cy="11" r="6" />

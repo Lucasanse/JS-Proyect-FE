@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { ProductoResumen } from "../../services/productos";
+import { ImagenProducto } from "../../components/ImagenProducto/ImagenProducto";
 
 interface Props {
   producto: ProductoResumen;
@@ -27,11 +28,7 @@ export default function AvisoCarrito({ producto, cantidad, onCerrar }: Props) {
     >
       <div className="pointer-events-auto flex w-full max-w-md animate-aviso-entrada items-center gap-3 overflow-hidden rounded-xl border border-line bg-surface p-3 shadow-lg">
         <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line">
-          {producto.imagenUrl ? (
-            <img src={producto.imagenUrl} alt="" className="h-full w-full object-contain p-0.5" />
-          ) : (
-            <CheckIcon />
-          )}
+          <ImagenProducto src={producto.imagenUrl} className="h-full w-full object-contain p-0.5" />
         </div>
 
         <div className="min-w-0 flex-1">

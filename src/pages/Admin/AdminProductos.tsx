@@ -12,8 +12,8 @@ import { notificarCambioCatalogo } from "../../services/catalogoEventos";
 import { useToast } from "../../components/Toast/toastContext";
 import ProductoFormModal from "./ProductoFormModal";
 import EliminarProductoModal from "./EliminarProductoModal";
-import { IconoImagen } from "./IconosAdmin";
 import Precio from "../../components/Precio/Precio";
+import { ImagenProducto } from "../../components/ImagenProducto/ImagenProducto";
 
 // Precio en la moneda elegida y, debajo, en qué moneda quedó fijo el producto
 function PrecioAdmin({ p }: { p: ProductoAdmin }) {
@@ -405,13 +405,7 @@ function InfoProducto({ producto }: { producto: ProductoAdmin }) {
   return (
     <div className={`flex min-w-0 items-center gap-3 ${producto.activo ? "" : "opacity-60"}`}>
       <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-surface">
-        {producto.imagenUrl ? (
-          <img src={producto.imagenUrl} alt="" loading="lazy" className="h-full w-full object-contain" />
-        ) : (
-          <span className="text-lg text-muted">
-            <IconoImagen />
-          </span>
-        )}
+        <ImagenProducto src={producto.imagenUrl} loading="lazy" className="h-full w-full object-contain" />
       </div>
       <div className="min-w-0">
         <p className="line-clamp-2 font-semibold text-ink">{producto.nombre}</p>

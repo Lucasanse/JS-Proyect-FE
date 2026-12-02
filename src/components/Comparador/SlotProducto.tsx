@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { SelectorProducto } from "./SelectorProducto";
 import Precio from "../Precio/Precio";
 import type { ProductoComparado } from "../../services/comparador.types";
+import { ImagenProducto } from "../../components/ImagenProducto/ImagenProducto";
 
 interface SlotProductoProps {
   indice: number;
@@ -60,22 +61,11 @@ export const SlotProducto = ({
         ) : producto ? (
           <div className="flex flex-col gap-3 text-center h-full justify-between">
             <div className="flex-1 flex items-center justify-center">
-              {producto.imagenUrl ? (
-                <img
-                  src={producto.imagenUrl}
-                  alt={producto.nombre}
-                  className="max-h-28 max-w-full mx-auto object-contain p-2 rounded-lg bg-surface-alt/50"
-                  onError={(e) => {
-                    e.currentTarget.src =
-                      "https://placehold.co/200x200/png?text=Sin+Imagen";
-                    e.currentTarget.onerror = null;
-                  }}
-                />
-              ) : (
-                <div className="h-28 w-full rounded-lg bg-surface-alt/50 flex items-center justify-center text-xs text-muted">
-                  {t("slotProducto.sinFoto", "Sin foto")}
-                </div>
-              )}
+              <ImagenProducto
+                src={producto.imagenUrl}
+                alt={producto.nombre}
+                className="max-h-28 max-w-full mx-auto object-contain p-2 rounded-lg bg-surface-alt/50"
+              />
             </div>
             <div className="flex flex-col gap-1">
               <span className="text-[10px] font-bold text-accent uppercase truncate">
