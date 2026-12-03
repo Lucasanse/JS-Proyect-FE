@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import Modal from "../../components/Modal/Modal";
 import Precio from "../../components/Precio/Precio";
+import BadgeOferta from "../../components/Precio/BadgeOferta";
 import type { ProductoArmador } from "../../services/armador";
 import { plataformaDe, useTextosArmador } from "./textosArmador";
 import { ImagenAmpliable } from "../../components/ImagenProducto/ImagenAmpliable";
@@ -23,11 +24,13 @@ export default function VistaProducto({ producto, onCerrar }: { producto: Produc
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm text-muted">{producto.marca}</span>
             {plataforma && <BadgePlataforma plataforma={plataforma} />}
+            {producto.oferta && <BadgeOferta porcentaje={producto.oferta.porcentaje} />}
           </div>
           <Precio
             precio={producto.precio}
             precioFinal={producto.precioFinal}
             alicuota={producto.alicuotaIva}
+            oferta={producto.oferta}
             etiquetaIva
             className="text-xl font-bold text-primary"
           />

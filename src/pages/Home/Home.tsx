@@ -163,6 +163,13 @@ function BannerGamer() {
             </span>
           </div>
         </Link>
+        {/* Para quien no sabe de hardware: la guía explica cada componente y ofrece armados recomendados */}
+        <p className="mt-5 text-center text-sm text-muted sm:text-base">
+          {t("home.gamer.guiaPregunta")}{" "}
+          <Link to="/armar-pc/recomendados" className="font-semibold text-primary hover:underline">
+            {t("home.gamer.guiaLink")} →
+          </Link>
+        </p>
       </div>
     </section>
   );

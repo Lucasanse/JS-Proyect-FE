@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Precio from "../../components/Precio/Precio";
+import BadgeOferta from "../../components/Precio/BadgeOferta";
+import EtiquetaOfertas from "../../components/Precio/EtiquetaOfertas";
 import BotonPresupuesto from "../../components/Documentos/BotonPresupuesto";
 import ErrorCarga from "../../components/ServicioTecnico/ErrorCarga";
 import { useToast } from "../../components/Toast/toastContext";
@@ -9,6 +11,7 @@ import { useSession } from "../../services/auth-client";
 import { PASOS_ARMADOR, eliminarPreset, listarPresets, type PresetArmado } from "../../services/armador";
 import { guardarEnPestana, leerServicios, separarArmado } from "../ArmarPc/armadoPestana";
 import { useTextosArmador } from "../ArmarPc/textosArmador";
+import { ofertaPorCantidad, totalesConOferta } from "../ArmarPc/ofertas";
 
 // /presets: los armados que guardó el usuario, con lo que lleva cada uno.
 // "Abrir en el armador" lo deja cargado en la pestaña y va a /armar-pc, que lo vuelve a validar.
@@ -129,8 +132,8 @@ function TarjetaPreset({
   const componentes = [...preset.componentes].sort(
     (a, b) => PASOS_ARMADOR.indexOf(a.producto.paso) - PASOS_ARMADOR.indexOf(b.producto.paso),
   );
-  const total = componentes.reduce((acc, c) => acc + c.producto.precio * c.cantidad, 0);
-  const totalFinal = componentes.reduce((acc, c) => acc + c.producto.precioFinal * c.cantidad, 0);
+  // Con las ofertas de hoy; si alguna pieza está en oferta, el total normal se muestra tachado
+  const { total, totalFinal, totalSinOferta, totalFinalSinOferta, enOferta } = totalesConOferta(componentes);
   // Productos que ya no alcanzan para el armado (sin stock o con menos de lo guardado)
   const sinStock = componentes.filter((c) => c.producto.stock < c.cantidad);
 
@@ -140,9 +143,12 @@ function TarjetaPreset({
         sinStock.length > 0 ? "border-primary/40" : "border-line"
       }`}
     >
-      <h2 className="truncate text-lg font-bold text-ink" title={preset.nombre}>
-        {preset.nombre}
-      </h2>
+      <div className="flex items-start justify-between gap-2">
+        <h2 className="min-w-0 truncate text-lg font-bold text-ink" title={preset.nombre}>
+          {preset.nombre}
+        </h2>
+        {enOferta > 0 && <EtiquetaOfertas cantidad={enOferta} />}
+      </div>
       <p className="text-xs text-muted">
         {t("armarPc.resumenArmado", { count: componentes.length, watts: preset.potenciaWatts })}
       </p>
@@ -175,6 +181,7 @@ function TarjetaPreset({
                 {cantidad > 1 && `${cantidad} × `}
                 {producto.nombre}
               </p>
+              {producto.oferta && <BadgeOferta porcentaje={producto.oferta.porcentaje} className="mt-0.5" />}
               {producto.stock < cantidad && (
                 <p className="text-xs font-semibold text-primary">
                   {producto.stock === 0
@@ -183,7 +190,12 @@ function TarjetaPreset({
                 </p>
               )}
             </div>
-            <Precio precio={producto.precio * cantidad} precioFinal={producto.precioFinal * cantidad} className="shrink-0 text-ink" />
+            <Precio
+              precio={producto.precio * cantidad}
+              precioFinal={producto.precioFinal * cantidad}
+              oferta={ofertaPorCantidad(producto.oferta, cantidad)}
+              className={`shrink-0 text-right ${producto.oferta ? "font-semibold text-primary" : "text-ink"}`}
+            />
           </li>
         ))}
       </ul>
@@ -191,7 +203,13 @@ function TarjetaPreset({
       <div className="mt-auto pt-3">
         <div className="flex items-baseline justify-between border-t border-line pt-3">
           <span className="font-semibold text-ink">{t("armarPc.total")}</span>
-          <Precio precio={total} precioFinal={totalFinal} etiquetaIva className="text-right text-xl font-bold text-primary" />
+          <Precio
+            precio={total}
+            precioFinal={totalFinal}
+            oferta={enOferta > 0 ? { precioOriginal: totalSinOferta, precioFinalOriginal: totalFinalSinOferta } : null}
+            etiquetaIva
+            className="text-right text-xl font-bold text-primary"
+          />
         </div>
         <div className="mt-3 flex gap-2">
           <button

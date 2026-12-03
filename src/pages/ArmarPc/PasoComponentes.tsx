@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Precio from "../../components/Precio/Precio";
+import BadgeOferta from "../../components/Precio/BadgeOferta";
 import ErrorCarga from "../../components/ServicioTecnico/ErrorCarga";
 import {
   CANTIDAD_MAXIMA,
@@ -244,6 +245,7 @@ export function TarjetaProducto({
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-sm font-semibold text-ink">{producto.nombre}</h3>
           {plataforma && <BadgePlataforma plataforma={plataforma} />}
+          {producto.oferta && <BadgeOferta porcentaje={producto.oferta.porcentaje} />}
           {elegido && (
             <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold text-white">
               ✓ {t("armarPc.elegido")}
@@ -279,8 +281,9 @@ export function TarjetaProducto({
             precio={producto.precio}
             precioFinal={producto.precioFinal}
             alicuota={producto.alicuotaIva}
+            oferta={producto.oferta}
             etiquetaIva
-            className="font-bold text-ink"
+            className={`font-bold ${producto.oferta ? "text-primary" : "text-ink"}`}
           />
           {incompatible && onElegir && !sinStock && (
             <button

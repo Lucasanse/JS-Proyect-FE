@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { EdicionRecomendadoBanner } from "./PanelRecomendadoAdmin";
 import {
   PASOS_ARMADOR,
   TIPOS_ARMADOR,
@@ -203,6 +205,22 @@ export default function ArmarPc() {
         <h1 className="text-3xl font-bold text-ink">{t("armarPc.titulo")}</h1>
         <p className="mt-2 max-w-3xl text-muted">{t("armarPc.intro")}</p>
 
+        {/* Para quien no sabe por dónde empezar: qué hace cada pieza y armados listos para cargar */}
+        <Link
+          to="/armar-pc/recomendados"
+          className="group mt-4 flex items-center gap-3 rounded-xl border border-primary/20 bg-primary-light px-4 py-3 text-sm transition-colors hover:border-primary/50"
+        >
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-bold text-white" aria-hidden="true">
+            ?
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold text-ink">{t("armarPc.guia.titulo")}</span>
+            <span className="block text-muted">{t("armarPc.guia.texto")}</span>
+          </span>
+          <span className="shrink-0 font-semibold text-primary group-hover:underline">{t("armarPc.guia.boton")} →</span>
+        </Link>
+
+        <EdicionRecomendadoBanner />
 
         <Pasos
           paso={paso}

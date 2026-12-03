@@ -162,3 +162,41 @@ export const guardarPreset = (nombre: string, componentes: ComponenteElegido[]) 
   post<PresetArmado>("/presets", { nombre, seleccion: aSeleccion(componentes) });
 
 export const eliminarPreset = (id: number) => pedir<void>(`/presets/${id}`, { method: "DELETE" });
+
+// ─── Armados recomendados (guía /armar-pc/guia) ─────────────────────────
+// Ver armadosRecomendados.controller.ts en el BE.
+
+// Íconos que puede tener un armado (mismos códigos que ICONOS_ARMADO del BE)
+export const ICONOS_ARMADO = ["maletin", "libro", "joystick", "rayo", "cohete", "paleta", "televisor"] as const;
+export type IconoArmado = (typeof ICONOS_ARMADO)[number];
+
+// OK: se puede comprar. Si no, hay que reemplazarlo antes de comprar el armado.
+export type EstadoComponenteRecomendado = "OK" | "SIN_STOCK" | "STOCK_INSUFICIENTE" | "INACTIVO";
+
+export interface ComponenteRecomendado {
+  producto: ProductoArmador;
+  cantidad: number;
+  estado: EstadoComponenteRecomendado;
+  // Producto compatible y con stock que lo puede reemplazar (solo si estado no es OK)
+  reemplazo: ProductoArmador | null;
+}
+
+export interface ArmadoRecomendado {
+  id: number;
+  nombre: string; // ya en el idioma pedido
+  descripcion: string;
+  icono: string;
+  orden: number;
+  activo: boolean;
+  componentes: ComponenteRecomendado[]; // en el orden de los pasos
+  total: number; // con los precios y ofertas de hoy, sin IVA
+  totalFinal: number; // con IVA
+  totalSinOferta: number; // sin las ofertas (iguales a total/totalFinal si no hay ninguna)
+  totalFinalSinOferta: number;
+  potencia: PotenciaCalculada;
+  valida: boolean;
+  completa: boolean;
+  disponible: boolean; // se puede comprar tal cual
+}
+
+export const obtenerRecomendados = (signal?: AbortSignal) => pedir<ArmadoRecomendado[]>("/recomendados", { signal });
