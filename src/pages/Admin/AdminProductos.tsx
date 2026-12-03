@@ -242,7 +242,7 @@ export default function AdminProductos() {
   const hayFiltros = !!(q || categoria || estado !== "todos" || filtro);
 
   const acciones = (p: ProductoAdmin) => (
-    <div className="flex items-center justify-end gap-1">
+    <div className="flex flex-wrap items-center justify-end gap-1">
       <button
         type="button"
         aria-pressed={p.destacado}
@@ -259,21 +259,21 @@ export default function AdminProductos() {
       <button
         type="button"
         onClick={() => setModal({ tipo: "oferta", producto: p })}
-        className="cursor-pointer rounded-lg px-3 py-1.5 text-sm font-semibold text-primary transition-colors hover:bg-primary-light"
+        className="cursor-pointer rounded-lg px-2 py-1.5 text-sm font-semibold text-primary transition-colors hover:bg-primary-light"
       >
         {t("admin.vidriera.oferta")}
       </button>
       <button
         type="button"
         onClick={() => setModal({ tipo: "form", producto: p })}
-        className="cursor-pointer rounded-lg px-3 py-1.5 text-sm font-semibold text-secondary-dark transition-colors hover:bg-secondary"
+        className="cursor-pointer rounded-lg px-2 py-1.5 text-sm font-semibold text-secondary-dark transition-colors hover:bg-secondary"
       >
         {t("admin.editar")}
       </button>
       <button
         type="button"
         onClick={() => setModal({ tipo: "eliminar", producto: p })}
-        className="cursor-pointer rounded-lg px-3 py-1.5 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50"
+        className="cursor-pointer rounded-lg px-2 py-1.5 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50"
       >
         {t("admin.eliminarBoton")}
       </button>
@@ -397,17 +397,16 @@ export default function AdminProductos() {
       {productos.length > 0 && (
         <div className={`transition-opacity ${cargando ? "pointer-events-none opacity-50" : ""}`} aria-busy={cargando}>
           {/* Desktop: tabla */}
-          <div className="mt-6 hidden overflow-x-auto rounded-xl border border-line md:block">
+          <div className="relative mt-6 hidden overflow-x-auto rounded-xl border border-line md:block">
             <table className="w-full border-collapse text-left text-sm">
               <thead className="bg-surface-alt text-xs tracking-wide text-muted uppercase">
                 <tr>
-                  <th className="px-4 py-3 font-semibold">{t("admin.col.producto")}</th>
-                  <th className="px-4 py-3 font-semibold">{t("admin.col.categoria")}</th>
-                  <th className="px-4 py-3 text-right font-semibold">{t("admin.col.precio")}</th>
-                  <th className="px-4 py-3 text-right font-semibold">{t("admin.col.stock")}</th>
-                  <th className="px-4 py-3 font-semibold">{t("admin.col.estado")}</th>
-                  <th className="px-4 py-3 font-semibold whitespace-nowrap">{t("admin.col.nuevoIngreso")}</th>
-                  <th className="px-4 py-3 text-right font-semibold">
+                  <th className="px-2 py-3 xl:px-3 font-semibold">{t("admin.col.producto")}</th>
+                  <th className="px-2 py-3 xl:px-3 font-semibold">{t("admin.col.categoria")}</th>
+                  <th className="px-2 py-3 xl:px-3 text-right font-semibold">{t("admin.col.precio")}</th>
+                  <th className="px-2 py-3 xl:px-3 text-right font-semibold">{t("admin.col.stock")}</th>
+                  <th className="px-2 py-3 xl:px-3 font-semibold">{t("admin.col.estado")}</th>
+                  <th className="px-2 py-3 xl:px-3 text-right font-semibold">
                     <span className="sr-only">{t("admin.col.acciones")}</span>
                   </th>
                 </tr>
@@ -415,19 +414,18 @@ export default function AdminProductos() {
               <tbody className="divide-y divide-line">
                 {productos.map((p) => (
                   <tr key={p.id} className="bg-surface transition-colors hover:bg-surface-alt/60">
-                    <td className="px-4 py-3">
+                    <td className="px-2 py-3 xl:px-3">
                       <InfoProducto producto={p} />
                     </td>
-                    <td className="px-4 py-3 text-muted">{p.categoria.nombre}</td>
-                    <td className="px-4 py-3 text-right font-semibold whitespace-nowrap text-ink">
+                    <td className="px-2 py-3 xl:px-3 text-muted">{p.categoria.nombre}</td>
+                    <td className="px-2 py-3 xl:px-3 text-right font-semibold whitespace-nowrap text-ink">
                       <PrecioAdmin p={p} />
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-2 py-3 xl:px-3 text-right">
                       <Stock stock={p.stock} />
                     </td>
-                    <td className="px-4 py-3">{switchEstado(p)}</td>
-                    <td className="px-4 py-3">{switchNuevo(p)}</td>
-                    <td className="px-4 py-3">{acciones(p)}</td>
+                    <td className="px-2 py-3 xl:px-3">{switchEstado(p)}</td>
+                    <td className="px-2 py-3 xl:px-3">{acciones(p)}</td>
                   </tr>
                 ))}
               </tbody>
