@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import type { ProductoResumen } from "../../services/productos";
 import { useSession } from "../../services/auth-client";
 import Precio from "../Precio/Precio";
+import BadgeOferta from "../Precio/BadgeOferta";
+import BadgeNuevo from "../Precio/BadgeNuevo";
 import { useCarrito } from "../CarritoProvider/carritoContext";
 import { ImagenProducto } from "../../components/ImagenProducto/ImagenProducto";
 
@@ -67,6 +69,12 @@ export default function ProductoCard({
           loading="lazy"
           className="h-full w-full object-contain"
         />
+        {(producto.oferta || producto.nuevoIngreso) && (
+          <div className="absolute top-1.5 left-1.5 flex flex-col items-start gap-1">
+            {producto.oferta && <BadgeOferta porcentaje={producto.oferta.porcentaje} />}
+            {producto.nuevoIngreso && <BadgeNuevo />}
+          </div>
+        )}
         <button
           type="button"
           aria-label={
@@ -94,8 +102,9 @@ export default function ProductoCard({
           precio={producto.precio}
           precioFinal={producto.precioFinal}
           alicuota={producto.alicuotaIva}
+          oferta={producto.oferta}
           etiquetaIva
-          className="text-base font-semibold text-ink sm:text-xl"
+          className={`text-base font-semibold sm:text-xl ${producto.oferta ? "text-primary" : "text-ink"}`}
         />
       </div>
 
