@@ -34,6 +34,25 @@
       "armadoTexto": "Pick every component and we'll build your custom rig.",
       "tecnicoTitulo": "Tech Support",
       "tecnicoTexto": "Repair and maintenance for your devices."
+    },
+    "ofertas": "Deals",
+    "nuevosIngresos": "New arrivals",
+    "destacados": "Featured",
+    "verTodos": "See all →",
+    "carrusel": {
+      "titulo": "What's new",
+      "slide": "{{actual}} of {{total}}",
+      "anterior": "Previous",
+      "siguiente": "Next",
+      "irA": "Go to image {{numero}}",
+      "verMas": "See more"
+    },
+    "gamer": {
+      "titulo": "Power up your gamer side",
+      "etiqueta": "Custom build",
+      "texto": "Build your gaming PC",
+      "descripcion": "Pick every component and we check compatibility for you.",
+      "boton": "Build my PC"
     }
   },
   "detalle": {
@@ -437,6 +456,7 @@
     "precioMin": "Min. price",
     "precioMax": "Max. price",
     "enStock": "In stock",
+    "enOferta": "On sale",
     "limpiar": "Clear filters",
     "rangoInvalido": "The minimum price can't be higher than the maximum"
   },
@@ -534,7 +554,8 @@
     "enCarrito": "In cart",
     "agregando": "Adding...",
     "agregar": "Add",
-    "errorAgregar": "Could not add"
+    "errorAgregar": "Could not add",
+    "nuevoIngreso": "New"
   },
   "admin": {
     "titulo": "Manage products",
@@ -555,7 +576,8 @@
       "precio": "Price",
       "stock": "Stock",
       "estado": "Status",
-      "acciones": "Actions"
+      "acciones": "Actions",
+      "nuevoIngreso": "New arrival"
     },
     "activo": "Active",
     "inactivo": "Inactive",
@@ -586,7 +608,13 @@
       "guardado": "Changes saved to \"{{nombre}}\"",
       "eliminado": "Product \"{{nombre}}\" deleted",
       "activado": "\"{{nombre}}\" is now shown in the catalog",
-      "desactivado": "\"{{nombre}}\" is no longer shown in the catalog"
+      "desactivado": "\"{{nombre}}\" is no longer shown in the catalog",
+      "destacado": "\"{{nombre}}\" is now Featured",
+      "noDestacado": "\"{{nombre}}\" is no longer Featured",
+      "ofertaGuardada": "Deal saved for \"{{nombre}}\"",
+      "ofertaQuitada": "Deal removed from \"{{nombre}}\"",
+      "nuevoIngreso": "\"{{nombre}}\" is now a new arrival",
+      "noNuevoIngreso": "\"{{nombre}}\" is no longer a new arrival"
     },
     "form": {
       "tituloNuevo": "New product",
@@ -655,7 +683,9 @@
       "finalEs": "Incl. VAT: {{final}} (what the customer pays)",
       "netoEs": "Excl. VAT: {{neto}}",
       "precioCargado": "The entered price is",
-      "pagaCliente": "Incl. VAT (customer pays)"
+      "pagaCliente": "Incl. VAT (customer pays)",
+      "nuevoIngresoSi": "Shown as new",
+      "nuevoIngresoNo": "Not shown as new"
     },
     "ia": {
       "titulo": "Autofill with AI",
@@ -724,7 +754,8 @@
       "prontoAyuda": "This section is not available yet",
       "inicio": "Home",
       "usuarios": "Users",
-      "servicios": "Edit services"
+      "servicios": "Edit services",
+      "carrusel": "Home carousel"
     },
     "inicio": {
       "titulo": "What do you want to do?",
@@ -732,7 +763,8 @@
       "servicioTecnico": "Reply to tech support requests and update their status as the repair moves forward.",
       "ventas": "See the list of sales, check the details of each one and update its status.",
       "usuarios": "Browse registered users and enable or disable their accounts.",
-      "servicios": "Prices of the services sold with a PC build (assembly, Windows and Office installation) and whether they are offered."
+      "servicios": "Prices of the services sold with a PC build (assembly, Windows and Office installation) and whether they are offered.",
+      "carrusel": "Images of the home page carousel: upload, reorder, hide or delete."
     },
     "esComponente": "PC component",
     "st": {
@@ -920,7 +952,76 @@
       "opcionIvaIncluido": "VAT included",
       "opcionExento": "Exempt",
       "toastIva": "{{nombre}} VAT saved"
-    }
+    },
+    "vidriera": {
+      "filtro": "Storefront",
+      "filtros": {
+        "destacados": "★ Featured",
+        "ofertas": "On sale"
+      },
+      "destacar": "Feature on the home page (up to {{max}})",
+      "quitarDestacado": "Remove from featured",
+      "oferta": "Deal",
+      "estadoOferta": {
+        "vigente": "Active",
+        "programada": "Scheduled",
+        "vencida": "Expired"
+      }
+    },
+    "oferta": {
+      "titulo": "Deal: {{nombre}}",
+      "precioNormal": "Regular price",
+      "conIva": "(VAT included)",
+      "tipo": "Deal type",
+      "tipos": {
+        "PORCENTAJE": "% off",
+        "PRECIO_FINAL": "Final price"
+      },
+      "porcentaje": "Discount",
+      "precioFinal": "Final price with VAT",
+      "inicio": "From",
+      "fin": "Until",
+      "ayudaInicio": "Empty: starts now",
+      "ayudaFin": "Empty: never expires",
+      "quedaEn": "New price",
+      "noBaja": "The deal price must be lower than the regular price.",
+      "quitar": "Remove deal",
+      "guardar": "Save",
+      "guardando": "Saving..."
+    },
+    "carrusel": {
+      "titulo": "Home carousel",
+      "subtitulo": "Images are shown on the home page in this order.",
+      "nueva": "Add image",
+      "vacio": "There are no images yet. Meanwhile, the home page shows the default banner.",
+      "sinTitulo": "No title",
+      "oculta": "Hidden",
+      "subir": "Move up",
+      "bajar": "Move down",
+      "ocultar": "Hide",
+      "mostrar": "Show",
+      "eliminarTitulo": "Delete this image?",
+      "eliminarTexto": "It will be removed from the home carousel. This can't be undone.",
+      "nuevaTitulo": "New carousel image",
+      "editarTitulo": "Edit carousel image",
+      "imagen": "Image",
+      "ayudaImagen": "Best: landscape, 1600 × 500 px. Text is shown on the left.",
+      "elegirImagen": "Click to choose an image",
+      "subiendo": "Uploading...",
+      "faltaImagen": "Upload an image for the carousel",
+      "muyGrande": "The image is larger than {{mb}} MB",
+      "tituloCampo": "Title",
+      "subtituloCampo": "Subtitle",
+      "enlace": "Link",
+      "ayudaEnlace": "Optional. A store page (e.g. /productos?oferta=true or /productos?categoria=3) or a URL.",
+      "visible": "Show on the home page",
+      "toast": {
+        "creada": "Image added to the carousel",
+        "guardada": "Changes saved",
+        "eliminada": "Image removed from the carousel"
+      }
+    },
+    "ayudaNuevoIngreso": "Shows the new arrival logo in the store and adds it to \"New arrivals\" on the home page"
   },
   "captura": {
     "titulo": "Product photos",
@@ -1004,7 +1105,8 @@
     "masImp": "+ tax",
     "impuestos": "Taxes",
     "sinImpuestos": "Without taxes",
-    "conImpuestos": "With taxes"
+    "conImpuestos": "With taxes",
+    "antes": "Was:"
   },
   "documentos": {
     "generarPresupuesto": "Generate quote",
@@ -1155,5 +1257,9 @@
     "restablecer": "Original size",
     "cerrar": "Close",
     "ayuda": "Mouse wheel, pinch or double-click to zoom · Drag to move · Esc to close"
+  },
+  "oferta": {
+    "badge": "{{porcentaje}}% OFF",
+    "terminaEl": "Ends on {{fecha}}"
   }
 }

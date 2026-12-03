@@ -185,17 +185,18 @@ export default function SearchBar({ filtros, onChange }: Props) {
           )}
         </div>
 
-        {/* Switch "En stock": se aplica apenas se cambia */}
-        <label className="flex cursor-pointer items-center gap-2 select-none">
-          <input
-            type="checkbox"
-            checked={filtros.conStock === "true"}
-            onChange={(e) => aplicar({ conStock: e.target.checked ? "true" : "" })}
-            className="peer sr-only"
-          />
-          <span className="relative h-6 w-11 shrink-0 rounded-full bg-line transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-surface after:shadow after:transition-transform peer-checked:bg-primary peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-primary" />
-          <span className="text-ink">{t("buscador.enStock")}</span>
-        </label>
+        {/* Switches: se aplican apenas se cambian. "En stock" viene activado: en la URL solo
+            queda conStock=false cuando el usuario lo apaga. */}
+        <Switch
+          checked={filtros.conStock !== "false"}
+          onChange={(v) => aplicar({ conStock: v ? "" : "false" })}
+          label={t("buscador.enStock")}
+        />
+        <Switch
+          checked={filtros.oferta === "true"}
+          onChange={(v) => aplicar({ oferta: v ? "true" : "" })}
+          label={t("buscador.enOferta")}
+        />
 
         <button
           type="button"
@@ -210,5 +211,20 @@ export default function SearchBar({ filtros, onChange }: Props) {
         </button>
       </div>
     </div>
+  );
+}
+
+function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
+  return (
+    <label className="flex cursor-pointer items-center gap-2 select-none">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        className="peer sr-only"
+      />
+      <span className="relative h-6 w-11 shrink-0 rounded-full bg-line transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-surface after:shadow after:transition-transform peer-checked:bg-primary peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-primary" />
+      <span className="text-ink">{label}</span>
+    </label>
   );
 }

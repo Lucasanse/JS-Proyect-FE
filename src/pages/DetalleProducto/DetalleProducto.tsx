@@ -1,5 +1,7 @@
 // src/pages/Detalles.tsx
 import Precio from "../../components/Precio/Precio";
+import BadgeOferta from "../../components/Precio/BadgeOferta";
+import BadgeNuevo from "../../components/Precio/BadgeNuevo";
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -266,6 +268,7 @@ export default function Detalles() {
             </div>
 
             {/* Título */}
+            {producto.nuevoIngreso && <BadgeNuevo className="mb-2 text-xs" />}
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
               {producto.nombre}
             </h1>
@@ -273,12 +276,28 @@ export default function Detalles() {
             {/* Precio y Estado de Stock */}
             <div className="mt-5 pb-5 border-b border-slate-100 flex flex-wrap items-baseline justify-between gap-4">
               <div>
+                {producto.oferta && (
+                  <div className="mb-1 flex flex-wrap items-center gap-2">
+                    <BadgeOferta porcentaje={producto.oferta.porcentaje} className="text-xs" />
+                    {producto.oferta.fin && (
+                      <span className="text-xs font-medium text-muted">
+                        {t("oferta.terminaEl", {
+                          fecha: new Date(producto.oferta.fin).toLocaleDateString(i18n.resolvedLanguage || "es", {
+                            day: "2-digit",
+                            month: "2-digit",
+                          }),
+                        })}
+                      </span>
+                    )}
+                  </div>
+                )}
                 <Precio
                   precio={producto.precio}
                   precioFinal={producto.precioFinal}
                   alicuota={producto.alicuotaIva}
+                  oferta={producto.oferta}
                   etiquetaIva
-                  className="text-3xl sm:text-4xl font-black text-slate-900"
+                  className={`text-3xl sm:text-4xl font-black ${producto.oferta ? "text-primary" : "text-slate-900"}`}
                 />
               </div>
 

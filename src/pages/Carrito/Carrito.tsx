@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useSession } from "../../services/auth-client";
 import { useCarrito } from "../../components/CarritoProvider/carritoContext";
+import BadgeOferta from "../../components/Precio/BadgeOferta";
 import type { ItemCarrito } from "../../services/carrito";
 import Precio from "../../components/Precio/Precio";
 import { useCotizacion } from "../../services/cotizacion";
@@ -262,11 +263,13 @@ function FilaCarrito({ item }: { item: Extract<ItemCarrito, { tipo: "PRODUCTO" }
         </div>
 
         <div className="hidden w-36 flex-col items-end sm:flex">
+          {producto.oferta && <BadgeOferta porcentaje={producto.oferta.porcentaje} className="mb-0.5" />}
           <Precio
             precio={producto.precio}
             precioFinal={producto.precioFinal}
             alicuota={producto.alicuotaIva}
-            className="text-sm text-muted"
+            oferta={producto.oferta}
+            className="text-right text-sm text-muted"
           />
           <Precio
             precio={subtotal}

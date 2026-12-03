@@ -14,6 +14,7 @@ import Logout from "./pages/Logout/Logout.tsx";
 import DetalleProducto from "./pages/DetalleProducto/DetalleProducto.tsx";
 import AdminInicio from "./pages/Admin/AdminInicio.tsx";
 import AdminProductos from "./pages/Admin/AdminProductos.tsx";
+import AdminCarrusel from "./pages/Admin/AdminCarrusel.tsx";
 import AdminLayout from "./layouts/AdminLayout.tsx";
 import AdminServicioTecnico from "./pages/Admin/AdminServicioTecnico.tsx";
 import AdminSolicitudDetalle from "./pages/Admin/AdminSolicitudDetalle.tsx";
@@ -67,6 +68,7 @@ const router = createBrowserRouter([
         children: [
           { index: true, element: <AdminInicio /> },
           { path: "productos", element: <AdminProductos /> },
+          { path: "carrusel", element: <AdminCarrusel /> },
           { path: "servicio-tecnico", element: <AdminServicioTecnico /> },
           { path: "servicio-tecnico/:id", element: <AdminSolicitudDetalle /> },
           { path: "servicios", element: <AdminServicios /> },

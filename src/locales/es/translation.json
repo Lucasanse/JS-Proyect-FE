@@ -58,6 +58,25 @@
       "armadoTexto": "Elegí cada componente y armamos tu equipo a medida.",
       "tecnicoTitulo": "Servicio técnico",
       "tecnicoTexto": "Reparación y mantenimiento de tus equipos."
+    },
+    "ofertas": "Ofertas",
+    "nuevosIngresos": "Nuevos ingresos",
+    "destacados": "Destacados",
+    "verTodos": "Ver todos →",
+    "carrusel": {
+      "titulo": "Novedades",
+      "slide": "{{actual}} de {{total}}",
+      "anterior": "Anterior",
+      "siguiente": "Siguiente",
+      "irA": "Ir a la imagen {{numero}}",
+      "verMas": "Ver más"
+    },
+    "gamer": {
+      "titulo": "Potenciá tu lado gamer",
+      "etiqueta": "Armado a medida",
+      "texto": "Armá tu PC gamer",
+      "descripcion": "Elegí cada componente y chequeamos la compatibilidad por vos.",
+      "boton": "Armar mi PC"
     }
   },
   "footer": {
@@ -436,6 +455,7 @@
     "precioMin": "Precio mín.",
     "precioMax": "Precio máx.",
     "enStock": "En stock",
+    "enOferta": "En oferta",
     "limpiar": "Limpiar filtros",
     "rangoInvalido": "El precio mínimo no puede ser mayor que el máximo"
   },
@@ -533,7 +553,8 @@
     "enCarrito": "En carrito",
     "agregando": "Agregando...",
     "agregar": "Agregar",
-    "errorAgregar": "No se pudo agregar"
+    "errorAgregar": "No se pudo agregar",
+    "nuevoIngreso": "Nuevo"
   },
   "admin": {
     "titulo": "Administrar productos",
@@ -554,7 +575,8 @@
       "precio": "Precio",
       "stock": "Stock",
       "estado": "Estado",
-      "acciones": "Acciones"
+      "acciones": "Acciones",
+      "nuevoIngreso": "Nuevo ingreso"
     },
     "activo": "Activo",
     "inactivo": "Inactivo",
@@ -585,7 +607,13 @@
       "guardado": "Cambios guardados en \"{{nombre}}\"",
       "eliminado": "Producto \"{{nombre}}\" eliminado",
       "activado": "\"{{nombre}}\" ahora se muestra en el catálogo",
-      "desactivado": "\"{{nombre}}\" ya no se muestra en el catálogo"
+      "desactivado": "\"{{nombre}}\" ya no se muestra en el catálogo",
+      "destacado": "\"{{nombre}}\" ahora está en Destacados",
+      "noDestacado": "\"{{nombre}}\" ya no está en Destacados",
+      "ofertaGuardada": "Oferta guardada en \"{{nombre}}\"",
+      "ofertaQuitada": "Se quitó la oferta de \"{{nombre}}\"",
+      "nuevoIngreso": "\"{{nombre}}\" quedó como nuevo ingreso",
+      "noNuevoIngreso": "\"{{nombre}}\" ya no es nuevo ingreso"
     },
     "form": {
       "tituloNuevo": "Nuevo producto",
@@ -654,7 +682,9 @@
       "finalEs": "Con IVA: {{final}} (lo que paga el cliente)",
       "netoEs": "Sin IVA: {{neto}}",
       "precioCargado": "El precio cargado es",
-      "pagaCliente": "Con IVA (paga el cliente)"
+      "pagaCliente": "Con IVA (paga el cliente)",
+      "nuevoIngresoSi": "Se muestra como nuevo",
+      "nuevoIngresoNo": "No se muestra como nuevo"
     },
     "ia": {
       "titulo": "Autocompletar con IA",
@@ -724,7 +754,8 @@
       "inicio": "Inicio",
       "usuarios": "Usuarios",
       "misCompras": "Mis compras",
-      "servicios": "Modificar servicios"
+      "servicios": "Modificar servicios",
+      "carrusel": "Carrusel del inicio"
     },
     "inicio": {
       "titulo": "¿Qué querés hacer?",
@@ -732,7 +763,8 @@
       "servicioTecnico": "Responder las solicitudes de servicio técnico y actualizar su estado a medida que avanza la reparación.",
       "ventas": "Ver el listado de ventas realizadas, consultar el detalle de cada una y actualizar su estado.",
       "usuarios": "Consultar los usuarios registrados y habilitar o deshabilitar sus cuentas.",
-      "servicios": "Precios de los servicios que se venden con el armado (armado de PC, instalación de Windows y Office) y si se ofrecen o no."
+      "servicios": "Precios de los servicios que se venden con el armado (armado de PC, instalación de Windows y Office) y si se ofrecen o no.",
+      "carrusel": "Imágenes del carrusel de la página principal: subir, ordenar, ocultar o eliminar."
     },
     "esComponente": "Componente de PC",
     "st": {
@@ -920,7 +952,76 @@
       "opcionIvaIncluido": "IVA incluido",
       "opcionExento": "Exento",
       "toastIva": "Guardamos el IVA de {{nombre}}"
-    }
+    },
+    "vidriera": {
+      "filtro": "Vidriera",
+      "filtros": {
+        "destacados": "★ Destacados",
+        "ofertas": "En oferta"
+      },
+      "destacar": "Destacar en el inicio (máximo {{max}})",
+      "quitarDestacado": "Quitar de destacados",
+      "oferta": "Oferta",
+      "estadoOferta": {
+        "vigente": "Vigente",
+        "programada": "Programada",
+        "vencida": "Vencida"
+      }
+    },
+    "oferta": {
+      "titulo": "Oferta: {{nombre}}",
+      "precioNormal": "Precio normal",
+      "conIva": "(con IVA)",
+      "tipo": "Tipo de oferta",
+      "tipos": {
+        "PORCENTAJE": "% de descuento",
+        "PRECIO_FINAL": "Precio final"
+      },
+      "porcentaje": "Descuento",
+      "precioFinal": "Precio final con IVA",
+      "inicio": "Desde",
+      "fin": "Hasta",
+      "ayudaInicio": "Vacío: empieza ahora",
+      "ayudaFin": "Vacío: sin vencimiento",
+      "quedaEn": "Queda en",
+      "noBaja": "El precio de oferta tiene que ser menor al precio normal.",
+      "quitar": "Quitar oferta",
+      "guardar": "Guardar",
+      "guardando": "Guardando..."
+    },
+    "carrusel": {
+      "titulo": "Carrusel del inicio",
+      "subtitulo": "Las imágenes se muestran en la página principal en este orden.",
+      "nueva": "Agregar imagen",
+      "vacio": "Todavía no hay imágenes. Mientras tanto, el inicio muestra la portada de siempre.",
+      "sinTitulo": "Sin título",
+      "oculta": "Oculta",
+      "subir": "Subir",
+      "bajar": "Bajar",
+      "ocultar": "Ocultar",
+      "mostrar": "Mostrar",
+      "eliminarTitulo": "¿Eliminar esta imagen?",
+      "eliminarTexto": "Se quita del carrusel del inicio. Esta acción no se puede deshacer.",
+      "nuevaTitulo": "Nueva imagen del carrusel",
+      "editarTitulo": "Editar imagen del carrusel",
+      "imagen": "Imagen",
+      "ayudaImagen": "Ideal: horizontal, 1600 × 500 px. El texto se muestra a la izquierda.",
+      "elegirImagen": "Hacé clic para elegir una imagen",
+      "subiendo": "Subiendo...",
+      "faltaImagen": "Subí una imagen para el carrusel",
+      "muyGrande": "La imagen pesa más de {{mb}} MB",
+      "tituloCampo": "Título",
+      "subtituloCampo": "Subtítulo",
+      "enlace": "Enlace",
+      "ayudaEnlace": "Opcional. Una página de la tienda (ej. /productos?oferta=true o /productos?categoria=3) o una URL.",
+      "visible": "Mostrar en el inicio",
+      "toast": {
+        "creada": "Imagen agregada al carrusel",
+        "guardada": "Cambios guardados",
+        "eliminada": "Imagen eliminada del carrusel"
+      }
+    },
+    "ayudaNuevoIngreso": "Muestra el logo de nuevo ingreso en la tienda y lo suma a \"Nuevos ingresos\" del inicio"
   },
   "captura": {
     "titulo": "Fotos del producto",
@@ -1008,7 +1109,8 @@
     "masImp": "+ imp.",
     "impuestos": "Impuestos",
     "sinImpuestos": "Sin impuestos",
-    "conImpuestos": "Con impuestos"
+    "conImpuestos": "Con impuestos",
+    "antes": "Antes:"
   },
   "documentos": {
     "generarPresupuesto": "Generar presupuesto",
@@ -1159,5 +1261,9 @@
     "restablecer": "Tamaño original",
     "cerrar": "Cerrar",
     "ayuda": "Rueda del mouse, pellizco o doble clic para hacer zoom · Arrastrá para mover · Esc para cerrar"
+  },
+  "oferta": {
+    "badge": "{{porcentaje}}% OFF",
+    "terminaEl": "Termina el {{fecha}}"
   }
 }

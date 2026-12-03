@@ -1,5 +1,6 @@
 import i18n from "../locales";
 import { urlProductoDetalle } from "./api";
+import type { OfertaVigente } from "./productos";
 
 export async function obtenerProductoPorId(
   id: number,
@@ -30,8 +31,10 @@ interface ProductoComun {
   precio: number; // sin IVA
   precioFinal: number; // con IVA
   alicuotaIva: number; // 21 o 10.5
+  oferta: OfertaVigente | null; // precio y precioFinal ya tienen el descuento
   stock: number;
   imagenUrl: string | null;
+  nuevoIngreso: boolean;
   disponible: boolean;
   categoria: CategoriaResumen;
 }
