@@ -1032,7 +1032,7 @@
       "nuevaTitulo": "Nueva imagen del carrusel",
       "editarTitulo": "Editar imagen del carrusel",
       "imagen": "Imagen",
-      "ayudaImagen": "Ideal: horizontal, 1600 × 500 px. El texto se muestra a la izquierda.",
+      "ayudaImagen": "Ideal: horizontal, 1600 × 500 px (JPG, PNG, WEBP o SVG). El texto se muestra a la izquierda.",
       "elegirImagen": "Hacé clic para elegir una imagen",
       "subiendo": "Subiendo...",
       "faltaImagen": "Subí una imagen para el carrusel",

@@ -7,7 +7,7 @@ import { ApiError, MAX_MB_IMAGEN } from "../../services/adminProductos";
 
 // Foto original máxima (se achica a 1600 px antes de subirla, así queda debajo de MAX_MB_IMAGEN)
 const MAX_MB_ORIGINAL = MAX_MB_IMAGEN * 4;
-import { reducirFoto } from "../../services/reducirFoto";
+import { reducirFoto, svgAJpg } from "../../services/reducirFoto";
 import {
   actualizarSlide,
   crearSlide,
@@ -253,8 +253,15 @@ function SlideFormModal({
     }
     setSubiendo(true);
     try {
-      // Se achica a 1600 px de lado: alcanza para el ancho del carrusel y pesa mucho menos
-      cambiar("imagenUrl", await subirImagenCarrusel(await reducirFoto(archivo)));
+      // SVG: se sube tal cual (se ve nítido en cualquier pantalla), salvo que supere el límite del BE:
+      // ahí se pasa a JPG. El resto se achica a 1600 px de lado: alcanza para el carrusel y pesa mucho menos.
+      const esSvg = archivo.type === "image/svg+xml";
+      const listo = esSvg
+        ? archivo.size > MAX_MB_IMAGEN * 1024 * 1024
+          ? await svgAJpg(archivo)
+          : archivo
+        : await reducirFoto(archivo);
+      cambiar("imagenUrl", await subirImagenCarrusel(listo));
     } catch (e) {
       setErrores((er) => ({ ...er, imagenUrl: e instanceof Error ? e.message : t("admin.errorGenerico") }));
     } finally {
@@ -324,7 +331,7 @@ function SlideFormModal({
           <input
             id="slide-imagen"
             type="file"
-            accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+            accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/svg+xml"
             className="sr-only"
             disabled={ocupado}
             onChange={(e) => {

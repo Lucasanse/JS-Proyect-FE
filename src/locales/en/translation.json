@@ -1032,7 +1032,7 @@
       "nuevaTitulo": "New carousel image",
       "editarTitulo": "Edit carousel image",
       "imagen": "Image",
-      "ayudaImagen": "Best: landscape, 1600 × 500 px. Text is shown on the left.",
+      "ayudaImagen": "Best: landscape, 1600 × 500 px (JPG, PNG, WEBP or SVG). Text is shown on the left.",
       "elegirImagen": "Click to choose an image",
       "subiendo": "Uploading...",
       "faltaImagen": "Upload an image for the carousel",
