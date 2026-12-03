@@ -21,3 +21,4 @@ export const urlArmador = `${BASE_URL}/api/armador`;
 export const urlFavoritos = `${BASE_URL}/api/favoritos`;
 export const urlCarrusel = `${BASE_URL}/api/carrusel`;
 export const urlAdminCarrusel = `${urlAdmin}/carrusel`;
+export const urlAdminArmadosRecomendados = `${urlAdmin}/armados-recomendados`;

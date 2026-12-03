@@ -1,5 +1,5 @@
 import { CATEGORIA_MONITORES, PASO_MONITOR, TIPOS_ARMADOR, esPasoExtra, type ComponenteElegido, type TipoArmador } from "../../services/armador";
-import type { ServicioArmado } from "../../services/armador";
+import type { ComponenteRecomendado, ServicioArmado } from "../../services/armador";
 
 // El armado en curso queda guardado en la pestaña (sessionStorage): si hay que iniciar sesión
 // para comprar, no se pierde. También lo usa /presets para cargar un armado guardado en el asistente.
@@ -63,4 +63,54 @@ export function separarArmado(componentes: ComponenteElegido[]) {
     else (seleccion[c.producto.paso] ??= []).push(c);
   }
   return { seleccion, perifericos };
+}
+
+// ─── Armados recomendados ────────────────────────────────────────────
+
+// Componentes de un armado recomendado listos para el armador: los que no se pueden comprar
+// (sin stock o desactivados) se cambian por el reemplazo sugerido o, si no hay, se quitan.
+export function componentesParaArmador(componentes: ComponenteRecomendado[]) {
+  const elegidos: ComponenteElegido[] = [];
+  let reemplazados = 0;
+  let quitados = 0;
+  for (const c of componentes) {
+    if (c.estado === "OK") elegidos.push({ producto: c.producto, cantidad: c.cantidad });
+    else if (c.reemplazo) {
+      elegidos.push({ producto: c.reemplazo, cantidad: c.cantidad });
+      reemplazados++;
+    } else quitados++;
+  }
+  return { elegidos, reemplazados, quitados };
+}
+
+// Deja el armado cargado en la pestaña (el armador lo vuelve a validar al entrar).
+// Los servicios elegidos no son parte del armado: se mantienen los que ya estaban.
+export function cargarEnArmador(componentes: ComponenteElegido[]) {
+  const { seleccion, perifericos } = separarArmado(componentes);
+  guardarEnPestana(seleccion, perifericos, leerServicios());
+}
+
+// El admin elige los componentes de un armado recomendado en el armador.
+// id null = uno nuevo (se guarda desde el resumen con nombre, descripción e ícono).
+export interface EdicionRecomendado {
+  id: number | null;
+  nombre: string;
+}
+
+const CLAVE_EDICION = "armarPc.edicionRecomendado";
+
+export function leerEdicionRecomendado(): EdicionRecomendado | null {
+  const guardada = leer<EdicionRecomendado | null>(CLAVE_EDICION, null);
+  return guardada && typeof guardada === "object" && "nombre" in guardada ? guardada : null;
+}
+
+export function guardarEdicionRecomendado(edicion: EdicionRecomendado | null) {
+  if (edicion) guardar(CLAVE_EDICION, edicion);
+  else {
+    try {
+      sessionStorage.removeItem(CLAVE_EDICION);
+    } catch {
+      // Sin storage no hay nada que borrar
+    }
+  }
 }
