@@ -8,13 +8,35 @@ interface TablaComparativaProps {
   productos: ProductoComparado[];
 }
 
-const FRASES_KEYS = [
-  "tablaComparativa.frases.esMejor",
-  "tablaComparativa.frases.masRapido",
-  "tablaComparativa.frases.rindeMas",
-  "tablaComparativa.frases.superior",
-  "tablaComparativa.frases.destaca",
-];
+type MejorValor = "MAYOR" | "MENOR";
+
+interface Fila {
+  clave: string;
+  nombre: string;
+  valores: (string | null)[]; // uno por producto, null si no tiene el dato
+  // Precio y atributos numéricos con un valor que conviene (lo define el BE): el resto no se destaca.
+  // "pista" es la clave del texto que explica la etiqueta al pasar el mouse.
+  comparacion: { numeros: (number | null)[]; mejor: MejorValor; pista?: string } | null;
+}
+
+// Los atributos numéricos se guardan como número ("3.5"); por las dudas se acepta la coma decimal
+const aNumero = (valor: string | undefined): number | null => {
+  if (valor === undefined) return null;
+  const n = Number(valor.trim().replace(",", "."));
+  return Number.isFinite(n) ? n : null;
+};
+
+// Índice del mejor valor y cuánto mejor es (en %) respecto del otro. null si son iguales o falta un dato.
+function mejorDe(numeros: (number | null)[], mejor: MejorValor) {
+  const [a, b] = numeros;
+  if (a === null || b === null || a === b) return null;
+  const indice = (mejor === "MAYOR") === a > b ? 0 : 1;
+  const ganador = numeros[indice]!;
+  const otro = numeros[1 - indice]!;
+  // Contra 0 no hay porcentaje que tenga sentido (ej: 2 ranuras M.2 contra 0)
+  const porcentaje = otro === 0 ? null : Math.round((Math.abs(ganador - otro) / Math.abs(otro)) * 100);
+  return { indice, porcentaje };
+}
 
 export const TablaComparativa = ({ productos }: TablaComparativaProps) => {
   const { t } = useTranslation();
@@ -23,54 +45,59 @@ export const TablaComparativa = ({ productos }: TablaComparativaProps) => {
   const conImpuestos = useConImpuestos();
   const cotizacion = useCotizacion();
 
-  const productosNormalizados = useMemo(() => {
-    return productos.map((p) => {
-      const atributosCompletos = p.atributos ? [...p.atributos] : [];
+  const filas = useMemo<Fila[]>(() => {
+    const resultado: Fila[] = [];
 
-      if (p.wattsRequeridos && p.wattsRequeridos > 0) {
-        atributosCompletos.unshift({
-          nombre: t("tablaComparativa.consumo", "Consumo"),
-          valor: String(p.wattsRequeridos),
-          unidad: "W",
-        });
-      }
-
-      if (p.precio) {
-        const pesos = conImpuestos ? p.precioFinal : p.precio;
-        const monto =
-          moneda === "USD" && cotizacion ? formatearUsd(aUsd(pesos, cotizacion.valor)) : formatearArs(pesos);
-        const alicuota = String(p.alicuotaIva).replace(".", ",");
-        atributosCompletos.unshift({
-          nombre: t("tablaComparativa.precio", "Precio"),
-          valor: `${monto} ${conImpuestos ? `(${t("precio.impuestosIncluidos")})` : `(${t("precio.masIva", { alicuota })})`}`,
-          unidad: null,
-        });
-      }
-
-      return { ...p, atributos: atributosCompletos };
-    });
-  }, [productos, t, moneda, conImpuestos, cotizacion]);
-
-  const atributosUnicos = useMemo(() => {
-    const nombres = new Set<string>();
-    productosNormalizados.forEach((p) => {
-      p.atributos?.forEach((attr) => nombres.add(attr.nombre));
-    });
-    return Array.from(nombres);
-  }, [productosNormalizados]);
-
-  const extraerNumero = (valor: string | null | undefined): number | null => {
-    if (!valor) return null;
-    const coincidencia = valor.match(/[\d,.]+/);
-    if (coincidencia) {
-      const num = parseFloat(coincidencia[0].replace(",", "."));
-      return isNaN(num) ? null : num;
+    if (productos.some((p) => p.precio)) {
+      // Se compara el mismo monto que se muestra (con o sin impuestos): gana el más barato
+      const pesos = productos.map((p) => (p.precio ? (conImpuestos ? p.precioFinal : p.precio) : null));
+      resultado.push({
+        clave: "precio",
+        nombre: t("tablaComparativa.precio"),
+        valores: productos.map((p, i) => {
+          const monto = pesos[i];
+          if (monto === null) return null;
+          const texto =
+            moneda === "USD" && cotizacion ? formatearUsd(aUsd(monto, cotizacion.valor)) : formatearArs(monto);
+          const alicuota = String(p.alicuotaIva).replace(".", ",");
+          return `${texto} ${conImpuestos ? `(${t("precio.impuestosIncluidos")})` : `(${t("precio.masIva", { alicuota })})`}`;
+        }),
+        comparacion: { numeros: pesos, mejor: "MENOR", pista: "tablaComparativa.masBarato" },
+      });
     }
-    return null;
-  };
+
+    if (productos.some((p) => p.wattsRequeridos && p.wattsRequeridos > 0)) {
+      resultado.push({
+        clave: "consumo",
+        nombre: t("tablaComparativa.consumo"),
+        valores: productos.map((p) => (p.wattsRequeridos ? `${p.wattsRequeridos} W` : null)),
+        comparacion: null,
+      });
+    }
+
+    // Atributos en el orden en que aparecen, sin repetir
+    const nombres = [...new Set(productos.flatMap((p) => p.atributos?.map((a) => a.nombre) ?? []))];
+    for (const nombre of nombres) {
+      const atributos = productos.map((p) => p.atributos?.find((a) => a.nombre === nombre));
+      const definicion = atributos.find((a) => a !== undefined);
+      resultado.push({
+        clave: `atributo:${nombre}`,
+        nombre,
+        valores: atributos.map((a) => (a ? `${a.valor} ${a.unidad ?? ""}`.trim() : null)),
+        comparacion:
+          definicion?.numerico && definicion.mejorValor
+            ? { numeros: atributos.map((a) => aNumero(a?.valor)), mejor: definicion.mejorValor }
+            : null,
+      });
+    }
+    return resultado;
+  }, [productos, t, moneda, conImpuestos, cotizacion]);
 
   // Bloqueo estricto: la tabla solo existe si hay exactamente 2 productos
   if (productos.length !== 2) return null;
+
+  // Periféricos y otros productos sin especificaciones cargadas: la tabla solo tendría el precio
+  const sinEspecificaciones = productos.every((p) => !p.atributos?.length && !p.wattsRequeridos);
 
   return (
     <div className="w-full overflow-x-auto rounded-xl border border-line bg-surface shadow-sm">
@@ -81,8 +108,8 @@ export const TablaComparativa = ({ productos }: TablaComparativaProps) => {
             <th className="p-4 font-bold text-xs text-ink w-1/3">
               {t("tablaComparativa.especificaciones", "Especificaciones")}
             </th>
-            {productosNormalizados.map((prod, idx) => (
-              <th key={prod.id || idx} className="p-4 text-xs w-1/3">
+            {productos.map((prod) => (
+              <th key={prod.id} className="p-4 text-xs w-1/3">
                 <span className="text-[10px] text-accent uppercase block truncate">
                   {prod.marca}
                 </span>
@@ -98,96 +125,48 @@ export const TablaComparativa = ({ productos }: TablaComparativaProps) => {
         </thead>
 
         <tbody className="divide-y divide-line/50">
-          {atributosUnicos.map((nombreAttr, filaIdx) => {
-            const valoresCrudos = productosNormalizados.map((p) => {
-              const attr = p.atributos?.find((a) => a.nombre === nombreAttr);
-              return attr ? `${attr.valor} ${attr.unidad || ""}`.trim() : "-";
-            });
-
-            const noSeCompara =
-              nombreAttr.toLowerCase().includes("socket") ||
-              nombreAttr.toLowerCase().includes("precio") ||
-              nombreAttr.toLowerCase().includes("consumo");
-
-            const valoresNumericos = valoresCrudos.map(extraerNumero);
-
-            const numerosValidos = valoresNumericos.filter(
-              (n): n is number => n !== null,
-            );
-            const tieneNumeros = numerosValidos.length > 1 && !noSeCompara;
-
-            const minValor = tieneNumeros ? Math.min(...numerosValidos) : null;
-            const maxValor = tieneNumeros ? Math.max(...numerosValidos) : null;
+          {filas.map((fila) => {
+            const mejor = fila.comparacion
+              ? mejorDe(fila.comparacion.numeros, fila.comparacion.mejor)
+              : null;
+            const menorEsMejor = fila.comparacion?.mejor === "MENOR";
+            const pista =
+              fila.comparacion?.pista ??
+              (menorEsMejor ? "tablaComparativa.mejorMenor" : "tablaComparativa.mejorMayor");
+            // Si los dos tienen el mismo valor, la fila se atenúa para que resalten las diferencias
+            const iguales = fila.valores.every((v) => v !== null && v === fila.valores[0]);
 
             return (
               <tr
-                key={filaIdx}
-                className="hover:bg-surface-alt/20 transition-colors"
+                key={fila.clave}
+                className={`hover:bg-surface-alt/20 transition-colors ${iguales ? "opacity-50" : ""}`}
               >
                 <td className="p-4 text-xs font-semibold text-muted bg-surface-alt/10">
-                  {nombreAttr}
+                  {fila.nombre}
                 </td>
 
-                {valoresCrudos.map((valorTxt, colIdx) => {
-                  const num = valoresNumericos[colIdx];
-                  let porcentajeBadge = null;
-
-                  if (
-                    tieneNumeros &&
-                    num !== null &&
-                    minValor !== null &&
-                    num > minValor
-                  ) {
-                    const diffPorcentaje = Math.round(
-                      ((num - minValor) / minValor) * 100,
-                    );
-
-                    const esElMaximo = num === maxValor;
-
-                    const randomKey =
-                      FRASES_KEYS[
-                        Math.floor(Math.random() * FRASES_KEYS.length)
-                      ];
-                    const fraseAleatoria = t(randomKey);
-
-                    const titleTraducido = t(
-                      "tablaComparativa.respectoMinimo",
-                      {
-                        diff: diffPorcentaje,
-                        min: minValor,
-                        defaultValue: `+${diffPorcentaje}% respecto al valor más bajo (${minValor})`,
-                      },
-                    );
-
-                    porcentajeBadge = (
-                      <span
-                        className={`ml-2 px-1.5 py-0.5 rounded text-[10px] font-bold whitespace-nowrap inline-block mt-1 sm:mt-0 ${
-                          esElMaximo
-                            ? "bg-green-500/10 text-green-600 border border-green-500/20"
-                            : "bg-blue-500/10 text-blue-600 border border-blue-500/20"
-                        }`}
-                        title={titleTraducido}
-                      >
-                        +{diffPorcentaje}%{" "}
-                        {esElMaximo ? `- ${fraseAleatoria}` : ""}
-                      </span>
-                    );
-                  }
-
+                {fila.valores.map((valor, colIdx) => {
+                  const esMejor = mejor?.indice === colIdx;
                   return (
                     <td
                       key={colIdx}
                       className="p-4 text-xs text-ink align-middle"
                     >
                       <div className="flex flex-wrap items-center">
-                        <span
-                          className={
-                            num === maxValor && tieneNumeros ? "font-bold" : ""
-                          }
-                        >
-                          {valorTxt}
-                        </span>
-                        {porcentajeBadge}
+                        {valor === null ? (
+                          <span className="text-muted italic">{t("tablaComparativa.sinDato")}</span>
+                        ) : (
+                          <span className={esMejor ? "font-bold" : ""}>{valor}</span>
+                        )}
+                        {esMejor && mejor.porcentaje !== null && (
+                          <span
+                            className="ml-2 px-1.5 py-0.5 rounded text-[10px] font-bold whitespace-nowrap inline-block mt-1 sm:mt-0 bg-green-500/10 text-green-600 border border-green-500/20"
+                            title={t(pista, { diff: mejor.porcentaje })}
+                          >
+                            {menorEsMejor ? "−" : "+"}
+                            {mejor.porcentaje}%
+                          </span>
+                        )}
                       </div>
                     </td>
                   );
@@ -197,6 +176,11 @@ export const TablaComparativa = ({ productos }: TablaComparativaProps) => {
           })}
         </tbody>
       </table>
+      {sinEspecificaciones && (
+        <p className="px-4 py-3 border-t border-line/50 text-xs text-muted">
+          {t("tablaComparativa.sinEspecificaciones")}
+        </p>
+      )}
     </div>
   );
 };

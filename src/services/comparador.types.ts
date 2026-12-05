@@ -2,6 +2,8 @@ export interface AtributoProducto {
   nombre: string;
   valor: string;
   unidad: string | null;
+  numerico: boolean;
+  mejorValor: "MAYOR" | "MENOR" | null; // qué valor conviene; null: la tabla no lo destaca
 }
 
 export interface ProductoComparado {

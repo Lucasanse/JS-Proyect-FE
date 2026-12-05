@@ -18,6 +18,8 @@ export interface AtributoComponente {
   nombre: string;
   valor: string;
   unidad: string | null;
+  numerico: boolean;
+  mejorValor: "MAYOR" | "MENOR" | null; // en el comparador: qué valor conviene (null: no se destaca)
 }
 export interface CategoriaResumen {
   id: number;
