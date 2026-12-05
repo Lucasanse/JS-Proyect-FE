@@ -31,6 +31,10 @@ export const CANTIDAD_MAXIMA = 4;
 export const TIPOS_MULTIPLES: readonly PasoArmador[] = ["Almacenamiento"];
 export const permiteVarios = (paso: PasoArmador) => TIPOS_MULTIPLES.includes(paso);
 
+// Pasos donde se puede poner más de una unidad o producto: al elegir no se avanza solo al siguiente
+export const permiteMasDeUno = (paso: PasoArmador) =>
+  TIPOS_CON_CANTIDAD.includes(paso) || permiteVarios(paso);
+
 export interface ProductoArmador extends ProductoResumen {
   paso: PasoArmador; // tipo de componente, "Monitor" o "Perifericos"
   watts: number;

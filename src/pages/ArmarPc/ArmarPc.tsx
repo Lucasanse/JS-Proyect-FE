@@ -8,6 +8,7 @@ import {
   ArmadorError,
   esPasoExtra,
   obtenerFuenteSugerida,
+  permiteMasDeUno,
   permiteVarios,
   validarArmado,
   type ComponenteElegido,
@@ -220,11 +221,12 @@ export default function ArmarPc() {
       { ...seleccion, [tipo]: lista },
       { producto },
     );
-    // Si se eligió en el paso que se está viendo, se pasa al siguiente. En almacenamiento no,
-    // porque se pueden sumar varios discos.
+    // Si se eligió en el paso que se está viendo, se pasa al siguiente. En los pasos donde se
+    // puede poner más de uno (RAM con varios módulos, varios discos) no, para poder seguir
+    // eligiendo sin que la vista se vaya para arriba.
     if (
       elegido &&
-      !permiteVarios(tipo) &&
+      !permiteMasDeUno(tipo) &&
       tipo === pasoActual &&
       paso < PASOS_ARMADOR.length - 1
     )

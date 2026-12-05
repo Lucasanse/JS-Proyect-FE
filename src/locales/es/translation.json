@@ -182,6 +182,8 @@
     "sinPerifericos": "No hay productos en esta categoría.",
     "verIncompatibles_one": "Ver {{count}} producto que no es compatible",
     "verIncompatibles_other": "Ver {{count}} productos que no son compatibles",
+    "verSinStock_one": "Ver {{count}} producto sin stock",
+    "verSinStock_other": "Ver {{count}} productos sin stock",
     "cargando": "Cargando…",
     "sugerida": "Sugerida",
     "elegido": "Elegido",

@@ -51,7 +51,11 @@ export default function PasoPerifericos({ paso, perifericos, onAgregar, onCantid
 
   // Categorías en el orden en que vienen (el BE ordena por categoría y precio)
   const categorias = [...new Set((productos ?? []).map((p) => p.categoria.nombre))];
-  const visibles = (productos ?? []).filter((p) => !categoria || p.categoria.nombre === categoria);
+  const filtrados = (productos ?? []).filter((p) => !categoria || p.categoria.nombre === categoria);
+  // Los productos sin stock van en una lista aparte (cerrada); si ya estaba elegido uno, queda arriba
+  const estaElegido = (id: number) => perifericos.some((p) => p.producto.id === id);
+  const visibles = filtrados.filter((p) => p.stock > 0 || estaElegido(p.id));
+  const sinStock = filtrados.filter((p) => p.stock <= 0 && !estaElegido(p.id));
 
   return (
     <div className="rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-6">
@@ -82,7 +86,7 @@ export default function PasoPerifericos({ paso, perifericos, onAgregar, onCantid
             </div>
           )}
 
-          {visibles.length === 0 ? (
+          {visibles.length === 0 && sinStock.length === 0 ? (
             <p className="mt-4 rounded-lg border border-line bg-surface-alt p-4 text-sm text-muted">
               {t("armarPc.sinPerifericos")}
             </p>
@@ -104,6 +108,21 @@ export default function PasoPerifericos({ paso, perifericos, onAgregar, onCantid
                 );
               })}
             </ul>
+          )}
+
+          {sinStock.length > 0 && (
+            <details className="mt-4 rounded-lg border border-line">
+              <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-muted hover:text-ink">
+                {t("armarPc.verSinStock", { count: sinStock.length })}
+              </summary>
+              <ul className="grid gap-3 px-4 pb-4 md:grid-cols-2">
+                {sinStock.map((producto) => (
+                  <li key={producto.id}>
+                    <TarjetaProducto producto={producto} onElegir={() => onAgregar(producto)} />
+                  </li>
+                ))}
+              </ul>
+            </details>
           )}
         </>
       )}

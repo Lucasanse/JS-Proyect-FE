@@ -183,6 +183,8 @@
     "sinPerifericos": "There are no products in this category.",
     "verIncompatibles_one": "See {{count}} product that isn't compatible",
     "verIncompatibles_other": "See {{count}} products that aren't compatible",
+    "verSinStock_one": "See {{count}} out-of-stock product",
+    "verSinStock_other": "See {{count}} out-of-stock products",
     "cargando": "Loading…",
     "sugerida": "Suggested",
     "elegido": "Selected",

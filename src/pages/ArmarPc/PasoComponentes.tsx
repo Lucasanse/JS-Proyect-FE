@@ -90,6 +90,12 @@ export default function PasoComponentes({
       ? t("armarPc.conexionesMother", { nombre: mother.nombre, m2: ranurasM2, sata: puertosSata })
       : null;
 
+  // Los productos sin stock van en una lista aparte (cerrada). Si ya estaba elegido uno que se
+  // quedó sin stock, se sigue mostrando arriba para poder quitarlo.
+  const productos = datos?.productos ?? [];
+  const enStock = productos.filter((p) => p.stock > 0 || !!elegidoDe(p.id));
+  const sinStock = productos.filter((p) => p.stock <= 0 && !elegidoDe(p.id));
+
   return (
     <div className="rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-6">
       <h2 className="text-xl font-bold text-ink">{t(`armarPc.pasos.${tipo}.titulo`)}</h2>
@@ -110,7 +116,7 @@ export default function PasoComponentes({
             </p>
           ) : (
             <ul className="grid gap-3 md:grid-cols-2">
-              {datos.productos.map((producto) => (
+              {enStock.map((producto) => (
                 <li key={producto.id}>
                   <TarjetaProducto
                     producto={producto}
@@ -126,6 +132,27 @@ export default function PasoComponentes({
                 </li>
               ))}
             </ul>
+          )}
+
+          {sinStock.length > 0 && (
+            <details className="mt-4 rounded-lg border border-line">
+              <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-muted hover:text-ink">
+                {t("armarPc.verSinStock", { count: sinStock.length })}
+              </summary>
+              <ul className="grid gap-3 px-4 pb-4 md:grid-cols-2">
+                {sinStock.map((producto) => (
+                  <li key={producto.id}>
+                    <TarjetaProducto
+                      producto={producto}
+                      sugerido={producto.id === idSugerida}
+                      ocupado={ocupado}
+                      agregar={varios}
+                      onElegir={() => onElegir(producto)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </details>
           )}
 
           {datos.incompatibles.length > 0 && (
