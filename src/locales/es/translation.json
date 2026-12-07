@@ -1261,14 +1261,24 @@
   },
   "tablaComparativa": {
     "especificaciones": "Especificaciones",
-    "respectoMinimo": "+{{diff}}% respecto al valor más bajo ({{min}})",
-    "frases": {
-      "esMejor": "Es mejor",
-      "masRapido": "Más rápido",
-      "rindeMas": "Rinde más",
-      "superior": "Superior",
-      "destaca": "Destaca"
-    }
+    "precio": "Precio",
+    "consumo": "Consumo",
+    "mejorMayor": "Mejor valor: {{diff}}% más que el otro producto",
+    "mejorMenor": "Mejor valor: {{diff}}% menos que el otro producto (en este dato, menos es mejor)",
+    "masBarato": "{{diff}}% más barato que el otro producto",
+    "sinDato": "Sin dato",
+    "sinEspecificaciones": "Estos productos no tienen especificaciones técnicas cargadas. Usá «Comparar con IA» para ver en qué se diferencian."
+  },
+  "comparacionIA": {
+    "boton": "Comparar con IA",
+    "cargando": "Comparando...",
+    "ayuda": "Un resumen breve de en qué se diferencian y para quién conviene cada uno.",
+    "titulo": "Comparación con IA",
+    "elegi": "Elegí {{nombre}} si...",
+    "aviso": "Texto generado por IA a partir de los datos de cada producto. Puede contener errores: revisá la tabla.",
+    "error": "No se pudo generar la comparación. Probá de nuevo en unos segundos.",
+    "errorLimite": "Hiciste muchas comparaciones con IA seguidas. Probá de nuevo en un rato.",
+    "errorSinCupo": "La comparación con IA no está disponible por ahora. Probá más tarde."
   },
   "presets": {
     "titulo": "Mis armados PC",

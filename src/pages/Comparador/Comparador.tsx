@@ -4,12 +4,14 @@ import { useTranslation } from "react-i18next";
 import { SelectorCategoria } from "../../components/Comparador/SelectorCategoria";
 import { SlotProducto } from "../../components/Comparador/SlotProducto";
 import { TablaComparativa } from "../../components/Comparador/TablaComparativa";
+import { ComparacionIA } from "../../components/Comparador/ComparacionIA";
 import type { ProductoComparado } from "../../services/comparador.types";
 import { obtenerProductoPorId } from "../../services/productoDetalle";
-import i18n from "../../locales";
 
 export const ComparadorPage = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // Al cambiar de idioma se vuelven a pedir los productos (nombres y atributos traducidos)
+  const idioma = i18n.resolvedLanguage;
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Siempre inicializamos con exactamente 2 posiciones
@@ -55,7 +57,7 @@ export const ComparadorPage = () => {
     return () => {
       activo = false;
     };
-  }, [slots]);
+  }, [slots, idioma]);
 
   useEffect(() => {
     const idsValidos = slots.filter((id): id is number => id !== null);
@@ -68,7 +70,7 @@ export const ComparadorPage = () => {
   }, [slots, setSearchParams]);
 
   return (
-    <div className="max-w-6xl mx-auto p-4 sm:p-6 space-y-6 w-full max-w-[100vw] overflow-x-hidden sm:overflow-x-visible box-border">
+    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-6 overflow-x-hidden sm:overflow-x-visible">
       <header className="border-b border-line pb-4">
         <h1 className="text-2xl font-bold text-ink">
           {t("comparador.titulo", "Comparador de Productos")}
@@ -163,6 +165,10 @@ export const ComparadorPage = () => {
           </div>
         )}
       </section>
+
+      {productosComparados.length === 2 && (
+        <ComparacionIA productos={productosComparados} />
+      )}
     </div>
   );
 };
