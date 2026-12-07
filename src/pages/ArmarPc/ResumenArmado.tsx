@@ -1,7 +1,8 @@
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Precio from "../../components/Precio/Precio";
+import BadgeOferta from "../../components/Precio/BadgeOferta";
 import Modal from "../../components/Modal/Modal";
 import { useCarrito } from "../../components/CarritoProvider/carritoContext";
 import { useToast } from "../../components/Toast/toastContext";
@@ -19,8 +20,10 @@ import {
   type ValidacionArmado,
 } from "../../services/armador";
 import ServiciosArmado from "./ServiciosArmado";
+import PanelRecomendadoAdmin from "./PanelRecomendadoAdmin";
 import BotonPresupuesto from "../../components/Documentos/BotonPresupuesto";
 import { especificacionDe, useTextosArmador } from "./textosArmador";
+import { ofertaPorCantidad, totalesConOferta } from "./ofertas";
 import type { Seleccion } from "./ArmarPc";
 
 interface Props {
@@ -66,12 +69,16 @@ export default function ResumenArmado({
 
   // Lo que se guarda: los componentes y los periféricos. Al comprar se suman los servicios elegidos.
   const componentes = [...TIPOS_ARMADOR.flatMap((t2) => seleccion[t2] ?? []), ...perifericos];
-  // Sin IVA y con IVA: se muestra uno u otro según lo elegido en el navbar
-  const total =
-    componentes.reduce((acc, c) => acc + c.producto.precio * c.cantidad, 0) + servicios.reduce((acc, s) => acc + s.precio, 0);
-  const totalFinal =
-    componentes.reduce((acc, c) => acc + c.producto.precioFinal * c.cantidad, 0) +
-    servicios.reduce((acc, s) => acc + s.precioFinal, 0);
+  // Sin IVA y con IVA (se muestra uno u otro según lo elegido en el navbar), con las ofertas de hoy y sin ellas
+  const deProductos = totalesConOferta(componentes);
+  const servNeto = servicios.reduce((acc, s) => acc + s.precio, 0);
+  const servFinal = servicios.reduce((acc, s) => acc + s.precioFinal, 0);
+  const total = deProductos.total + servNeto;
+  const totalFinal = deProductos.totalFinal + servFinal;
+  const hayOferta = deProductos.enOferta > 0;
+  const ahorro = deProductos.totalSinOferta - deProductos.total;
+  const ahorroFinal = deProductos.totalFinalSinOferta - deProductos.totalFinal;
+  const [panelRef, top] = useStickyTop();
   const hayAlgo = componentes.length + servicios.length > 0;
   const faltantes = validacion?.faltantes ?? [];
   // Los servicios no tienen stock
@@ -98,8 +105,13 @@ export default function ResumenArmado({
     }
   };
 
+  // En desktop el resumen es sticky: acompaña el scroll de la lista de productos (ver useStickyTop)
   return (
-    <aside className="w-full rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-6 lg:sticky lg:top-4 lg:w-96">
+    <aside
+      ref={panelRef}
+      style={{ top }}
+      className="w-full rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-6 lg:sticky lg:w-96 lg:shrink-0"
+    >
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-xl font-bold text-ink">{t("armarPc.resumen")}</h2>
         {hayAlgo && (
@@ -138,14 +150,18 @@ export default function ResumenArmado({
               </button>
               {elegidos.map(({ producto, cantidad }) => (
                 <div key={producto.id} className="mt-0.5 flex items-start gap-2">
-                  <span className="min-w-0 flex-1 truncate text-ink">
-                    {cantidad > 1 && `${cantidad} × `}
-                    {producto.nombre}
+                  <span className="min-w-0 flex-1 text-ink">
+                    <span className="block truncate" title={producto.nombre}>
+                      {cantidad > 1 && `${cantidad} × `}
+                      {producto.nombre}
+                    </span>
+                    {producto.oferta && <BadgeOferta porcentaje={producto.oferta.porcentaje} className="mt-0.5" />}
                   </span>
                   <Precio
                     precio={producto.precio * cantidad}
                     precioFinal={producto.precioFinal * cantidad}
-                    className="shrink-0 font-semibold text-ink"
+                    oferta={ofertaPorCantidad(producto.oferta, cantidad)}
+                    className={`shrink-0 text-right font-semibold ${producto.oferta ? "text-primary" : "text-ink"}`}
                   />
                   <button
                     type="button"
@@ -167,8 +183,20 @@ export default function ResumenArmado({
 
       <div className="mt-3 flex items-center justify-between border-t border-line pt-3">
         <span className="font-semibold text-ink">{t("armarPc.total")}</span>
-        <Precio precio={total} precioFinal={totalFinal} etiquetaIva className="text-right text-xl font-bold text-primary" />
+        <Precio
+          precio={total}
+          precioFinal={totalFinal}
+          oferta={hayOferta ? { precioOriginal: total + ahorro, precioFinalOriginal: totalFinal + ahorroFinal } : null}
+          etiquetaIva
+          className="text-right text-xl font-bold text-primary"
+        />
       </div>
+      {hayOferta && (
+        <p className="mt-1 rounded-md bg-emerald-50 px-2 py-1 text-right text-xs font-semibold text-emerald-800">
+          {t("armarPc.ofertas", { count: deProductos.enOferta })} · {t("armarPc.ahorras")}{" "}
+          <Precio precio={ahorro} precioFinal={ahorroFinal} />
+        </p>
+      )}
 
       <IndicadorPotencia potencia={potencia} fuente={seleccion.Fuente?.[0]?.producto} />
 
@@ -178,6 +206,7 @@ export default function ResumenArmado({
           <p className="text-emerald-900">
             {fuenteSugerida.nombre} · {especificacionDe(fuenteSugerida, "Potencia")} W ·{" "}
             <Precio precio={fuenteSugerida.precio} precioFinal={fuenteSugerida.precioFinal} />
+            {fuenteSugerida.oferta && <BadgeOferta porcentaje={fuenteSugerida.oferta.porcentaje} className="ml-1" />}
           </p>
           <button
             type="button"
@@ -242,6 +271,9 @@ export default function ResumenArmado({
         </p>
       )}
 
+      {/* Solo admin: guardar lo elegido como armado recomendado de la guía */}
+      <PanelRecomendadoAdmin componentes={componentes} validacion={validacion} verificando={verificando} />
+
       {guardando && (
         <GuardarModal
           onCerrar={() => setGuardando(false)}
@@ -254,6 +286,28 @@ export default function ResumenArmado({
       )}
     </aside>
   );
+}
+
+// Sticky que acompaña el scroll: si el panel entra en la pantalla queda fijo debajo de la navbar
+// (sticky, ~70px). Si es más alto, baja con la página hasta que se ve su final (total y botones) y
+// ahí queda fijo, así no hay que llegar al final de la lista de productos para verlo.
+function useStickyTop(arriba = 96, abajo = 16) {
+  const ref = useRef<HTMLElement>(null);
+  const [top, setTop] = useState(arriba);
+  useEffect(() => {
+    const panel = ref.current;
+    if (!panel) return;
+    const calcular = () => setTop(Math.min(arriba, window.innerHeight - panel.offsetHeight - abajo));
+    calcular();
+    const observer = new ResizeObserver(calcular);
+    observer.observe(panel);
+    window.addEventListener("resize", calcular);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", calcular);
+    };
+  }, [arriba, abajo]);
+  return [ref, top] as const;
 }
 
 // Consumo estimado en watts, con una barra que muestra cuánto de la fuente usaría el equipo

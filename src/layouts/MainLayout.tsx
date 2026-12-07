@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, ScrollRestoration } from "react-router-dom";
 import Navbar from "../components/Navbar/Navbar";
 import Footer from "../components/Footer/Footer";
 import CarritoProvider from "../components/CarritoProvider/CarritoProvider";
@@ -19,6 +19,8 @@ export default function MainLayout() {
           </main>
           <Footer />
         </div>
+        {/* Al ir a otra página arranca desde arriba; con "atrás" vuelve a donde estaba */}
+        <ScrollRestoration />
       </CarritoProvider>
     </ToastProvider>
   );

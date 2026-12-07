@@ -4,7 +4,10 @@ import { useTranslation } from "react-i18next";
 import type { ProductoResumen } from "../../services/productos";
 import { useSession } from "../../services/auth-client";
 import Precio from "../Precio/Precio";
+import BadgeOferta from "../Precio/BadgeOferta";
+import BadgeNuevo from "../Precio/BadgeNuevo";
 import { useCarrito } from "../CarritoProvider/carritoContext";
+import { ImagenProducto } from "../../components/ImagenProducto/ImagenProducto";
 
 interface Props {
   producto: ProductoResumen;
@@ -60,15 +63,17 @@ export default function ProductoCard({
     // En celular van 2 por fila: menos padding y textos un poco más chicos; el zoom al pasar el mouse solo desde sm.
     <article className="relative flex min-w-0 flex-col gap-2 rounded-xl border border-line bg-surface p-2 shadow-sm transition duration-200 sm:gap-3 sm:p-3 sm:hover:z-20 sm:hover:scale-105 sm:hover:shadow-lg">
       <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-surface">
-        {producto.imagenUrl ? (
-          <img
-            src={producto.imagenUrl}
-            alt={producto.nombre}
-            loading="lazy"
-            className="h-full w-full object-contain"
-          />
-        ) : (
-          <span className="text-sm text-muted">{t("card.sinImagen")}</span>
+        <ImagenProducto
+          src={producto.imagenUrl}
+          alt={producto.nombre}
+          loading="lazy"
+          className="h-full w-full object-contain"
+        />
+        {(producto.oferta || producto.nuevoIngreso) && (
+          <div className="absolute top-1.5 left-1.5 flex flex-col items-start gap-1">
+            {producto.oferta && <BadgeOferta porcentaje={producto.oferta.porcentaje} />}
+            {producto.nuevoIngreso && <BadgeNuevo />}
+          </div>
         )}
         <button
           type="button"
@@ -97,8 +102,9 @@ export default function ProductoCard({
           precio={producto.precio}
           precioFinal={producto.precioFinal}
           alicuota={producto.alicuotaIva}
+          oferta={producto.oferta}
           etiquetaIva
-          className="text-base font-semibold text-ink sm:text-xl"
+          className={`text-base font-semibold sm:text-xl ${producto.oferta ? "text-primary" : "text-ink"}`}
         />
       </div>
 

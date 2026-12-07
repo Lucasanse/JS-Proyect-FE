@@ -17,6 +17,9 @@ export default function Productos() {
   // Los filtros viven en la URL (?q=...&marca=...), así se pueden compartir o recargar la página
   const [searchParams, setSearchParams] = useSearchParams();
   const filtros: FiltrosProductos = Object.fromEntries(searchParams);
+  // "En stock" está activado por defecto: solo se apaga con ?conStock=false
+  const { conStock, ...resto } = filtros;
+  const filtrosApi: FiltrosProductos = conStock === "false" ? resto : { ...resto, conStock: "true" };
   const { data: session } = useSession();
   const { idsFavoritos, toggleFavorito } = useFavoritos(session?.user?.id);
 
@@ -33,7 +36,7 @@ export default function Productos() {
       {/* La key hace que la lista arranque de cero (página 1) cada vez que cambian los filtros */}
       <ListaProductos
         key={searchParams.toString()}
-        filtros={filtros}
+        filtros={filtrosApi}
         favoritos={idsFavoritos}
         onToggleFavorito={toggleFavorito}
       />

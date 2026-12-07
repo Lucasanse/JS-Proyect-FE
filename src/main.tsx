@@ -7,6 +7,8 @@ import Productos from "./pages/Productos/Productos.tsx";
 import Carrito from "./pages/Carrito/Carrito.tsx";
 import Login from "./pages/Login/Login.tsx";
 import ArmarPc from "./pages/ArmarPc/ArmarPc.tsx";
+import GuiaArmado from "./pages/ArmarPc/Guia.tsx";
+import ArmadosRecomendados from "./pages/ArmarPc/ArmadosRecomendados.tsx";
 import ServicioTecnico from "./pages/ServicioTecnico/ServicioTecnico.tsx";
 import DetalleSolicitud from "./pages/ServicioTecnico/DetalleSolicitud.tsx";
 import Register from "./pages/Register/Register.tsx";
@@ -14,6 +16,8 @@ import Logout from "./pages/Logout/Logout.tsx";
 import DetalleProducto from "./pages/DetalleProducto/DetalleProducto.tsx";
 import AdminInicio from "./pages/Admin/AdminInicio.tsx";
 import AdminProductos from "./pages/Admin/AdminProductos.tsx";
+import AdminCarrusel from "./pages/Admin/AdminCarrusel.tsx";
+import AdminArmadosRecomendados from "./pages/Admin/AdminArmadosRecomendados.tsx";
 import AdminLayout from "./layouts/AdminLayout.tsx";
 import AdminServicioTecnico from "./pages/Admin/AdminServicioTecnico.tsx";
 import AdminSolicitudDetalle from "./pages/Admin/AdminSolicitudDetalle.tsx";
@@ -48,6 +52,9 @@ const router = createBrowserRouter([
       { path: "logout", element: <Logout /> },
       { path: "register", element: <Register /> },
       { path: "armar-pc", element: <ArmarPc /> },
+      // "¿No sabés por dónde empezar?": armados recomendados y, aparte, la guía de qué hace cada pieza
+      { path: "armar-pc/recomendados", element: <ArmadosRecomendados /> },
+      { path: "armar-pc/guia", element: <GuiaArmado /> },
       { path: "servicio-tecnico", element: <ServicioTecnico /> },
       { path: "servicio-tecnico/:id", element: <DetalleSolicitud /> },
       { path: "detalleProducto/:id", element: <DetalleProducto /> },
@@ -67,6 +74,8 @@ const router = createBrowserRouter([
         children: [
           { index: true, element: <AdminInicio /> },
           { path: "productos", element: <AdminProductos /> },
+          { path: "carrusel", element: <AdminCarrusel /> },
+          { path: "armados", element: <AdminArmadosRecomendados /> },
           { path: "servicio-tecnico", element: <AdminServicioTecnico /> },
           { path: "servicio-tecnico/:id", element: <AdminSolicitudDetalle /> },
           { path: "servicios", element: <AdminServicios /> },

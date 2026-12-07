@@ -1,8 +1,10 @@
 import { useTranslation } from "react-i18next";
 import Modal from "../../components/Modal/Modal";
 import Precio from "../../components/Precio/Precio";
+import BadgeOferta from "../../components/Precio/BadgeOferta";
 import type { ProductoArmador } from "../../services/armador";
 import { plataformaDe, useTextosArmador } from "./textosArmador";
+import { ImagenAmpliable } from "../../components/ImagenProducto/ImagenAmpliable";
 
 // Resumen de un producto del armador: la foto grande, la descripción y las especificaciones.
 // Sirve para ver cómo es (ej. el gabinete) antes de elegirlo.
@@ -15,22 +17,20 @@ export default function VistaProducto({ producto, onCerrar }: { producto: Produc
     <Modal titulo={producto.nombre} onCerrar={onCerrar} ancho="lg">
       <div className="overflow-y-auto p-5">
         <div className="flex h-72 items-center justify-center rounded-xl border border-line bg-white p-4">
-          {producto.imagenUrl ? (
-            <img src={producto.imagenUrl} alt={producto.nombre} className="max-h-full max-w-full object-contain" />
-          ) : (
-            <span className="text-sm text-muted">{t("card.sinImagen")}</span>
-          )}
+          <ImagenAmpliable src={producto.imagenUrl} alt={producto.nombre} className="max-h-full max-w-full object-contain" />
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm text-muted">{producto.marca}</span>
             {plataforma && <BadgePlataforma plataforma={plataforma} />}
+            {producto.oferta && <BadgeOferta porcentaje={producto.oferta.porcentaje} />}
           </div>
           <Precio
             precio={producto.precio}
             precioFinal={producto.precioFinal}
             alicuota={producto.alicuotaIva}
+            oferta={producto.oferta}
             etiquetaIva
             className="text-xl font-bold text-primary"
           />
@@ -57,10 +57,10 @@ export default function VistaProducto({ producto, onCerrar }: { producto: Produc
   );
 }
 
-// Logos de Wikimedia Commons, como las fotos de los productos
+// Logos locales (public/logos, sacados de Wikimedia Commons): no dependen de internet
 const LOGOS = {
-  AMD: "https://upload.wikimedia.org/wikipedia/commons/7/7c/AMD_Logo.svg",
-  Intel: "https://upload.wikimedia.org/wikipedia/commons/8/85/Intel_logo_2023.svg",
+  AMD: "/logos/amd.svg",
+  Intel: "/logos/intel.svg",
 };
 
 // "Para AMD" / "Para Intel" con el logo, en los motherboards

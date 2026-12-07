@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Precio from "../../components/Precio/Precio";
+import BadgeOferta from "../../components/Precio/BadgeOferta";
 import ErrorCarga from "../../components/ServicioTecnico/ErrorCarga";
 import {
   CANTIDAD_MAXIMA,
@@ -16,6 +17,7 @@ import {
 import { especificacionDe, plataformaDe, useTextosArmador } from "./textosArmador";
 import VistaProducto, { BadgePlataforma } from "./VistaProducto";
 import type { Seleccion } from "./ArmarPc";
+import { ImagenProducto } from "../../components/ImagenProducto/ImagenProducto";
 
 interface Props {
   tipo: TipoArmador;
@@ -88,6 +90,12 @@ export default function PasoComponentes({
       ? t("armarPc.conexionesMother", { nombre: mother.nombre, m2: ranurasM2, sata: puertosSata })
       : null;
 
+  // Los productos sin stock van en una lista aparte (cerrada). Si ya estaba elegido uno que se
+  // quedó sin stock, se sigue mostrando arriba para poder quitarlo.
+  const productos = datos?.productos ?? [];
+  const enStock = productos.filter((p) => p.stock > 0 || !!elegidoDe(p.id));
+  const sinStock = productos.filter((p) => p.stock <= 0 && !elegidoDe(p.id));
+
   return (
     <div className="rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-6">
       <h2 className="text-xl font-bold text-ink">{t(`armarPc.pasos.${tipo}.titulo`)}</h2>
@@ -108,7 +116,7 @@ export default function PasoComponentes({
             </p>
           ) : (
             <ul className="grid gap-3 md:grid-cols-2">
-              {datos.productos.map((producto) => (
+              {enStock.map((producto) => (
                 <li key={producto.id}>
                   <TarjetaProducto
                     producto={producto}
@@ -124,6 +132,27 @@ export default function PasoComponentes({
                 </li>
               ))}
             </ul>
+          )}
+
+          {sinStock.length > 0 && (
+            <details className="mt-4 rounded-lg border border-line">
+              <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-muted hover:text-ink">
+                {t("armarPc.verSinStock", { count: sinStock.length })}
+              </summary>
+              <ul className="grid gap-3 px-4 pb-4 md:grid-cols-2">
+                {sinStock.map((producto) => (
+                  <li key={producto.id}>
+                    <TarjetaProducto
+                      producto={producto}
+                      sugerido={producto.id === idSugerida}
+                      ocupado={ocupado}
+                      agregar={varios}
+                      onElegir={() => onElegir(producto)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </details>
           )}
 
           {datos.incompatibles.length > 0 && (
@@ -225,16 +254,11 @@ export function TarjetaProducto({
         title={t("armarPc.verDetalle", { nombre: producto.nombre })}
         className="group relative flex h-16 w-16 shrink-0 cursor-zoom-in items-center justify-center overflow-hidden rounded-md border border-line bg-surface transition-shadow hover:border-primary hover:shadow-md"
       >
-        {producto.imagenUrl ? (
-          <img
-            src={producto.imagenUrl}
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-contain p-1 transition-transform group-hover:scale-110"
-          />
-        ) : (
-          <span className="text-[10px] text-muted">{t("card.sinImagen")}</span>
-        )}
+        <ImagenProducto
+          src={producto.imagenUrl}
+          loading="lazy"
+          className="h-full w-full object-contain p-1 transition-transform group-hover:scale-110"
+        />
         <span className="absolute right-0.5 bottom-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-ink/70 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
           <svg aria-hidden viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
             <circle cx="11" cy="11" r="6" />
@@ -248,6 +272,7 @@ export function TarjetaProducto({
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-sm font-semibold text-ink">{producto.nombre}</h3>
           {plataforma && <BadgePlataforma plataforma={plataforma} />}
+          {producto.oferta && <BadgeOferta porcentaje={producto.oferta.porcentaje} />}
           {elegido && (
             <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold text-white">
               ✓ {t("armarPc.elegido")}
@@ -283,8 +308,9 @@ export function TarjetaProducto({
             precio={producto.precio}
             precioFinal={producto.precioFinal}
             alicuota={producto.alicuotaIva}
+            oferta={producto.oferta}
             etiquetaIva
-            className="font-bold text-ink"
+            className={`font-bold ${producto.oferta ? "text-primary" : "text-ink"}`}
           />
           {incompatible && onElegir && !sinStock && (
             <button

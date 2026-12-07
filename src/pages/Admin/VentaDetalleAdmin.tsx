@@ -6,6 +6,7 @@ import {
   actualizarEstadoVentaAdmin,
 } from "../../services/adminPedidos";
 import EstadoCompra from "../../components/EstadoCompra/EstadoCompra";
+import { ImagenProducto } from "../../components/ImagenProducto/ImagenProducto";
 
 export const VentaDetalleAdmin = () => {
   const { id } = useParams<{ id: string }>();
@@ -135,16 +136,14 @@ export const VentaDetalleAdmin = () => {
                 >
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 shrink-0 overflow-hidden bg-surface border border-line rounded flex items-center justify-center text-xs text-muted">
-                      {detalle.producto?.imagenUrl ? (
-                        <img
-                          src={detalle.producto.imagenUrl}
-                          alt={detalle.producto.nombre}
-                          className="h-full w-full object-contain p-0.5"
-                        />
-                      ) : detalle.servicio ? (
+                      {detalle.servicio ? (
                         "SERV"
                       ) : (
-                        "IMG"
+                        <ImagenProducto
+                          src={detalle.producto?.imagenUrl}
+                          alt={detalle.producto?.nombre}
+                          className="h-full w-full object-contain p-0.5"
+                        />
                       )}
                     </div>
                     <div>

@@ -3,16 +3,26 @@ import { url, urlCategorias, urlMarcas } from "./api";
 
 // Tipos que devuelve GET /api/productos (ver catalogo.types.ts en el BE).
 
+// Oferta vigente: precio y precioFinal del producto ya tienen el descuento; acá van los normales
+export interface OfertaVigente {
+  precioOriginal: number; // sin IVA
+  precioFinalOriginal: number; // con IVA
+  porcentaje: number; // para el badge "% OFF"
+  fin: string | null; // ISO; null = sin fecha de fin
+}
+
 export interface ProductoResumen {
   id: number;
   nombre: string;
   descripcion: string;
-  precioFinal: number; // con IVA (precio es sin IVA)
+  precioFinal: number; // con IVA (precio es sin IVA). Con oferta, ya tiene el descuento
   alicuotaIva: number; // 21 o 10.5
+  oferta: OfertaVigente | null;
   marca: string;
   precio: number;
   stock: number;
   imagenUrl: string | null;
+  nuevoIngreso: boolean; // lo marca el admin (logo de "nuevo ingreso")
   disponible: boolean;
   categoria: { id: number; nombre: string };
   esComponentePC: boolean;
@@ -42,6 +52,9 @@ export interface FiltrosProductos {
   precioMin?: string;
   precioMax?: string;
   conStock?: string; // "true" = solo productos con stock
+  oferta?: string; // "true" = solo productos con una oferta vigente
+  nuevo?: string; // "true" = solo los marcados como nuevo ingreso
+  orden?: "nuevos"; // los últimos que se cargaron primero
 }
 
 export interface Categoria {
@@ -63,6 +76,14 @@ export async function obtenerPaginaProductos(
 
   const res = await fetch(`${url}?${params}`, { signal });
   if (!res.ok) throw new Error(`Error ${res.status} al cargar los productos`);
+  return res.json();
+}
+
+// Productos que eligió el admin para el inicio (solo activos y con stock)
+export async function obtenerDestacados(signal?: AbortSignal): Promise<ProductoResumen[]> {
+  const lang = i18n.resolvedLanguage || "es";
+  const res = await fetch(`${url}/destacados?lang=${lang}`, { signal });
+  if (!res.ok) throw new Error(`Error ${res.status} al cargar los destacados`);
   return res.json();
 }
 

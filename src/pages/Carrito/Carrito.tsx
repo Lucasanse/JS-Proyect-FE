@@ -3,12 +3,14 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useSession } from "../../services/auth-client";
 import { useCarrito } from "../../components/CarritoProvider/carritoContext";
+import BadgeOferta from "../../components/Precio/BadgeOferta";
 import type { ItemCarrito } from "../../services/carrito";
 import Precio from "../../components/Precio/Precio";
 import { useCotizacion } from "../../services/cotizacion";
 import { formatearArs, formatearUsd, useMoneda } from "../../services/moneda";
 import { ContenedorCompraCarrito } from "../../components/Comprar/ComprarUnidad";
 import BotonPresupuesto from "../../components/Documentos/BotonPresupuesto";
+import { ImagenProducto } from "../../components/ImagenProducto/ImagenProducto";
 
 // Los precios se ven en la moneda elegida en el navbar, pero el cobro es siempre en pesos
 const MONEDA = "ARS";
@@ -199,15 +201,11 @@ function FilaCarrito({ item }: { item: Extract<ItemCarrito, { tipo: "PRODUCTO" }
     <li className="flex flex-col gap-2 p-4">
       <div className="flex items-center gap-4">
         <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-surface">
-          {producto.imagenUrl ? (
-            <img
-              src={producto.imagenUrl}
-              alt={producto.nombre}
-              className="h-full w-full object-contain p-1"
-            />
-          ) : (
-            <span className="text-xs text-muted">{t("carrito.sinImagen")}</span>
-          )}
+          <ImagenProducto
+            src={producto.imagenUrl}
+            alt={producto.nombre}
+            className="h-full w-full object-contain p-1"
+          />
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -265,11 +263,13 @@ function FilaCarrito({ item }: { item: Extract<ItemCarrito, { tipo: "PRODUCTO" }
         </div>
 
         <div className="hidden w-36 flex-col items-end sm:flex">
+          {producto.oferta && <BadgeOferta porcentaje={producto.oferta.porcentaje} className="mb-0.5" />}
           <Precio
             precio={producto.precio}
             precioFinal={producto.precioFinal}
             alicuota={producto.alicuotaIva}
-            className="text-sm text-muted"
+            oferta={producto.oferta}
+            className="text-right text-sm text-muted"
           />
           <Precio
             precio={subtotal}

@@ -16,10 +16,35 @@ export interface ProductoAdmin {
   stock: number;
   imagenUrl: string | null;
   activo: boolean;
+  destacado: boolean; // se muestra en "Destacados" del inicio
+  nuevoIngreso: boolean; // logo de "nuevo ingreso" en la tienda
+  oferta: OfertaAdmin | null; // oferta cargada (vigente, programada o vencida)
   categoria: { id: number; nombre: string };
   traduccionEn: { nombre: string; descripcion: string } | null;
   componente: ComponenteAdmin | null; // null = no es un componente de PC
 }
+
+export type TipoOferta = "PORCENTAJE" | "PRECIO_FINAL";
+
+export interface OfertaAdmin {
+  tipo: TipoOferta;
+  valor: number; // % de descuento o precio final con IVA
+  inicio: string | null; // ISO
+  fin: string | null; // ISO
+  vigente: boolean;
+  precioFinalConOferta: number | null; // lo que se cobraría con la oferta (null si no baja el precio)
+  precioFinalNormal: number; // con IVA
+}
+
+export interface OfertaInput {
+  tipo: TipoOferta;
+  valor: number;
+  inicio: string | null;
+  fin: string | null;
+}
+
+// Cuántos productos se pueden destacar a la vez (mismo valor que MAX_DESTACADOS del BE)
+export const MAX_DESTACADOS = 10;
 
 export interface ComponenteAdmin {
   idTipoComponente: number;
@@ -62,6 +87,7 @@ export interface ProductoInput {
   ivaIncluido: boolean; // si el precio cargado ya incluye el IVA
   alicuotaIva: number; // 21 o 10.5
   stock: number;
+  nuevoIngreso: boolean; // logo de "nuevo ingreso"
   imagenUrl: string | null;
   traduccionEn: { nombre: string; descripcion: string } | null;
   componente: Omit<ComponenteAdmin, "tipo"> | null;
@@ -69,10 +95,13 @@ export interface ProductoInput {
 
 export type FiltroEstado = "todos" | "activos" | "inactivos";
 
+export type FiltroVidriera = "destacados" | "ofertas";
+
 export interface FiltrosAdmin {
   q?: string;
   categoria?: string;
   estado?: FiltroEstado;
+  filtro?: FiltroVidriera | "";
   page?: number;
 }
 
@@ -117,8 +146,21 @@ export function listarProductosAdmin(filtros: FiltrosAdmin, signal?: AbortSignal
   });
   if (filtros.q) params.set("q", filtros.q);
   if (filtros.categoria) params.set("categoria", filtros.categoria);
+  if (filtros.filtro) params.set("filtro", filtros.filtro);
   return pedir<Paginado<ProductoAdmin>>(`?${params}`, { signal });
 }
+
+// Si ya se llegó al máximo de destacados, el BE responde 409
+export const cambiarDestacado = (id: number, destacado: boolean) =>
+  pedir<ProductoAdmin>(`/${id}/destacado`, { method: "PATCH", body: JSON.stringify({ destacado }) });
+
+export const cambiarNuevoIngreso = (id: number, nuevoIngreso: boolean) =>
+  pedir<ProductoAdmin>(`/${id}/nuevo-ingreso`, { method: "PATCH", body: JSON.stringify({ nuevoIngreso }) });
+
+export const guardarOferta = (id: number, oferta: OfertaInput) =>
+  pedir<ProductoAdmin>(`/${id}/oferta`, { method: "PUT", body: JSON.stringify(oferta) });
+
+export const quitarOferta = (id: number) => pedir<ProductoAdmin>(`/${id}/oferta`, { method: "DELETE" });
 
 export const crearProducto = (datos: ProductoInput) =>
   pedir<ProductoAdmin>("", { method: "POST", body: JSON.stringify(datos) });

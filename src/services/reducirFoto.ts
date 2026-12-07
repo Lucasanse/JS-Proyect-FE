@@ -26,3 +26,30 @@ export async function reducirFoto(archivo: File): Promise<File> {
     return archivo;
   }
 }
+
+// Pasa un SVG a JPG (para los SVG muy pesados, por ejemplo con fotos embebidas en alta resolución).
+// Se dibuja con el ancho del SVG, como máximo LADO_MAXIMO px.
+export async function svgAJpg(archivo: File): Promise<File> {
+  const url = URL.createObjectURL(archivo);
+  try {
+    const imagen = new Image();
+    imagen.src = url;
+    await imagen.decode();
+    const ancho = imagen.naturalWidth || LADO_MAXIMO;
+    const alto = imagen.naturalHeight || Math.round(LADO_MAXIMO / 3.2);
+    const escala = Math.min(1, LADO_MAXIMO / ancho);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(ancho * escala);
+    canvas.height = Math.round(alto * escala);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("canvas");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(imagen, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", CALIDAD_JPEG));
+    if (!blob) throw new Error("toBlob");
+    return new File([blob], `${archivo.name.replace(/\.[^.]+$/, "")}.jpg`, { type: "image/jpeg" });
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}

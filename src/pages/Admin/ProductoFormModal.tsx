@@ -68,6 +68,7 @@ interface Campos {
   ivaIncluido: boolean; // el precio cargado ya incluye el IVA
   alicuotaIva: "21" | "10.5";
   stock: string;
+  nuevoIngreso: boolean; // logo de "nuevo ingreso" en la tienda
   descripcion: string;
   imagenUrl: string;
   nombreEn: string;
@@ -112,6 +113,8 @@ const camposIniciales = (p: ProductoAdmin | null): Campos => ({
   ivaIncluido: p ? p.ivaIncluido : false,
   alicuotaIva: p && p.alicuotaIva === 10.5 ? "10.5" : "21",
   stock: p ? String(p.stock) : "",
+  // Los productos nuevos arrancan como nuevo ingreso
+  nuevoIngreso: p ? p.nuevoIngreso : true,
   descripcion: p?.descripcion ?? "",
   imagenUrl: p?.imagenUrl ?? "",
   nombreEn: p?.traduccionEn?.nombre ?? "",
@@ -144,7 +147,8 @@ function validar(c: Campos, valores: Valores, tipo: TipoComponente | undefined, 
   if (!c.stock.trim()) e.stock = obligatorio;
   else if (!Number.isInteger(stock) || stock < 0) e.stock = t("admin.form.stockInvalido");
 
-  if (c.imagenUrl.trim() && !/^https?:\/\/\S+$/i.test(c.imagenUrl.trim())) {
+  // URL externa o imagen guardada en el BE (/uploads/imagenes/..., las del seed y las que se suben)
+  if (c.imagenUrl.trim() && !/^(https?:\/\/\S+|\/uploads\/imagenes\/[\w.-]+)$/i.test(c.imagenUrl.trim())) {
     e.imagenUrl = t("admin.form.urlInvalida");
   }
 
@@ -179,6 +183,7 @@ function aInput(c: Campos, valores: Valores, tipo: TipoComponente | undefined): 
     ivaIncluido: c.ivaIncluido,
     alicuotaIva: Number(c.alicuotaIva),
     stock: Number(c.stock),
+    nuevoIngreso: c.nuevoIngreso,
     descripcion: c.descripcion.trim(),
     imagenUrl: c.imagenUrl.trim() || null,
     traduccionEn: hayEn ? { nombre: c.nombreEn.trim(), descripcion: c.descripcionEn.trim() } : null,
@@ -489,7 +494,7 @@ export default function ProductoFormModal({ producto, categorias, onCerrar, onGu
   };
 
   // Props comunes de cada input: valor, cambio y accesibilidad del error
-  const propsDe = (campo: Exclude<keyof Campos, "ivaIncluido">): PropsInput => ({
+  const propsDe = (campo: Exclude<keyof Campos, "ivaIncluido" | "nuevoIngreso">): PropsInput => ({
     id: `campo-${campo}`,
     name: campo,
     value: campos[campo],
@@ -764,6 +769,34 @@ export default function ProductoFormModal({ producto, categorias, onCerrar, onGu
                 <Campo id="campo-stock" label={t("admin.form.stock")} error={errores.stock} requerido>
                   <input {...propsDe("stock")} type="number" inputMode="numeric" min="0" step="1" placeholder="0" />
                 </Campo>
+                {/* Switch "Nuevo ingreso": lleva el logo en la tienda y aparece en "Nuevos ingresos" del inicio */}
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-sm font-semibold text-ink">{t("admin.col.nuevoIngreso")}</span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={campos.nuevoIngreso}
+                    aria-label={t("admin.col.nuevoIngreso")}
+                    title={t("admin.ayudaNuevoIngreso")}
+                    onClick={() => cambiar("nuevoIngreso", !campos.nuevoIngreso)}
+                    className="flex h-[46px] cursor-pointer items-center gap-3"
+                  >
+                    <span
+                      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+                        campos.nuevoIngreso ? "bg-emerald-600" : "bg-line"
+                      }`}
+                    >
+                      <span
+                        className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${
+                          campos.nuevoIngreso ? "translate-x-5.5" : "translate-x-0.5"
+                        }`}
+                      />
+                    </span>
+                    <span className="text-sm text-muted">
+                      {campos.nuevoIngreso ? t("admin.form.nuevoIngresoSi") : t("admin.form.nuevoIngresoNo")}
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>

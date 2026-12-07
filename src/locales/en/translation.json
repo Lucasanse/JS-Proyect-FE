@@ -19,7 +19,6 @@
     "menuUsuario": "User menu",
     "misPresupuestos": "My quotes",
     "misFavoritos": "My favorites",
-
     "preferencias": "Preferences",
     "moneda": "Currency"
   },
@@ -35,6 +34,27 @@
       "armadoTexto": "Pick every component and we'll build your custom rig.",
       "tecnicoTitulo": "Tech Support",
       "tecnicoTexto": "Repair and maintenance for your devices."
+    },
+    "ofertas": "Deals",
+    "nuevosIngresos": "New arrivals",
+    "destacados": "Featured",
+    "verTodos": "See all →",
+    "carrusel": {
+      "titulo": "What's new",
+      "slide": "{{actual}} of {{total}}",
+      "anterior": "Previous",
+      "siguiente": "Next",
+      "irA": "Go to image {{numero}}",
+      "verMas": "See more"
+    },
+    "gamer": {
+      "titulo": "Power up your gamer side",
+      "etiqueta": "Custom build",
+      "texto": "Build your gaming PC",
+      "descripcion": "Pick every component and we check compatibility for you.",
+      "boton": "Build my PC",
+      "guiaPregunta": "Not sure where to start?",
+      "guiaLink": "Check out the guide and recommended builds"
     }
   },
   "detalle": {
@@ -163,6 +183,8 @@
     "sinPerifericos": "There are no products in this category.",
     "verIncompatibles_one": "See {{count}} product that isn't compatible",
     "verIncompatibles_other": "See {{count}} products that aren't compatible",
+    "verSinStock_one": "See {{count}} out-of-stock product",
+    "verSinStock_other": "See {{count}} out-of-stock products",
     "cargando": "Loading…",
     "sugerida": "Suggested",
     "elegido": "Selected",
@@ -238,9 +260,9 @@
     "completaParaComprar": "Complete the required parts to be able to buy.",
     "guardar": "Save build",
     "guardando": "Saving…",
-    "guardado": "Your build was saved. You'll find it in your profile, top right, under “My PC builds”.",
+    "guardado": "Your build was saved. You'll find it in your profile, top right, under \"My PC builds\".",
     "guardarTitulo": "Save build",
-    "guardarAyuda": "You'll find it later in your profile (top right, where your name is), under “My PC builds”.",
+    "guardarAyuda": "You'll find it later in your profile (top right, where your name is), under \"My PC builds\".",
     "nombreArmado": "Name",
     "nombrePlaceholder": "E.g. Gaming PC",
     "errorGuardar": "The build couldn't be saved",
@@ -259,7 +281,30 @@
     "plataforma": "For {{marca}}",
     "verDetalle": "See photo and description of {{nombre}}",
     "especificacionesTitulo": "Specifications",
-    "sinDescripcion": "This product has no description."
+    "sinDescripcion": "This product has no description.",
+    "guia": {
+      "titulo": "Not sure where to start?",
+      "texto": "We put together recommended PCs based on what you'll use them for, ready to load with one click.",
+      "boton": "See builds"
+    },
+    "recomendadoAdmin": {
+      "modoAdmin": "Admin mode:",
+      "bannerNuevo": "you're choosing the components of a new recommended build. When it's complete, save it from the summary.",
+      "bannerEditando": "you're editing the components of \"{{nombre}}\". Save your changes from the summary.",
+      "volver": "Back to recommended builds",
+      "titulo": "Recommended builds (admin)",
+      "ayuda": "Save this build to show it in the \"Not sure where to start?\" guide.",
+      "editando": "You're editing the components of \"{{nombre}}\".",
+      "guardarNuevo": "Save as recommended build",
+      "guardarComponentes": "Save components",
+      "cancelarEdicion": "Stop editing",
+      "completar": "It has to be complete and have no incompatibilities.",
+      "componentesGuardados": "Components of \"{{nombre}}\" saved",
+      "creado": "Recommended build \"{{nombre}}\" created"
+    },
+    "ofertas_one": "{{count}} on sale",
+    "ofertas_other": "{{count}} on sale",
+    "ahorras": "You save"
   },
   "servicioTecnico": {
     "titulo": "Tech Support",
@@ -438,6 +483,7 @@
     "precioMin": "Min. price",
     "precioMax": "Max. price",
     "enStock": "In stock",
+    "enOferta": "On sale",
     "limpiar": "Clear filters",
     "rangoInvalido": "The minimum price can't be higher than the maximum"
   },
@@ -535,7 +581,8 @@
     "enCarrito": "In cart",
     "agregando": "Adding...",
     "agregar": "Add",
-    "errorAgregar": "Could not add"
+    "errorAgregar": "Could not add",
+    "nuevoIngreso": "New"
   },
   "admin": {
     "titulo": "Manage products",
@@ -556,7 +603,8 @@
       "precio": "Price",
       "stock": "Stock",
       "estado": "Status",
-      "acciones": "Actions"
+      "acciones": "Actions",
+      "nuevoIngreso": "New arrival"
     },
     "activo": "Active",
     "inactivo": "Inactive",
@@ -587,7 +635,13 @@
       "guardado": "Changes saved to \"{{nombre}}\"",
       "eliminado": "Product \"{{nombre}}\" deleted",
       "activado": "\"{{nombre}}\" is now shown in the catalog",
-      "desactivado": "\"{{nombre}}\" is no longer shown in the catalog"
+      "desactivado": "\"{{nombre}}\" is no longer shown in the catalog",
+      "destacado": "\"{{nombre}}\" is now Featured",
+      "noDestacado": "\"{{nombre}}\" is no longer Featured",
+      "ofertaGuardada": "Deal saved for \"{{nombre}}\"",
+      "ofertaQuitada": "Deal removed from \"{{nombre}}\"",
+      "nuevoIngreso": "\"{{nombre}}\" is now a new arrival",
+      "noNuevoIngreso": "\"{{nombre}}\" is no longer a new arrival"
     },
     "form": {
       "tituloNuevo": "New product",
@@ -656,7 +710,9 @@
       "finalEs": "Incl. VAT: {{final}} (what the customer pays)",
       "netoEs": "Excl. VAT: {{neto}}",
       "precioCargado": "The entered price is",
-      "pagaCliente": "Incl. VAT (customer pays)"
+      "pagaCliente": "Incl. VAT (customer pays)",
+      "nuevoIngresoSi": "Shown as new",
+      "nuevoIngresoNo": "Not shown as new"
     },
     "ia": {
       "titulo": "Autofill with AI",
@@ -725,7 +781,9 @@
       "prontoAyuda": "This section is not available yet",
       "inicio": "Home",
       "usuarios": "Users",
-      "servicios": "Edit services"
+      "servicios": "Edit services",
+      "carrusel": "Home carousel",
+      "armados": "Recommended PCs"
     },
     "inicio": {
       "titulo": "What do you want to do?",
@@ -733,7 +791,9 @@
       "servicioTecnico": "Reply to tech support requests and update their status as the repair moves forward.",
       "ventas": "See the list of sales, check the details of each one and update its status.",
       "usuarios": "Browse registered users and enable or disable their accounts.",
-      "servicios": "Prices of the services sold with a PC build (assembly, Windows and Office installation) and whether they are offered."
+      "servicios": "Prices of the services sold with a PC build (assembly, Windows and Office installation) and whether they are offered.",
+      "carrusel": "Images of the home page carousel: upload, reorder, hide or delete.",
+      "armados": "Ready-made builds for the \"Not sure where to start?\" guide: create, sort and hide them, and choose their components."
     },
     "esComponente": "PC component",
     "st": {
@@ -921,6 +981,124 @@
       "opcionIvaIncluido": "VAT included",
       "opcionExento": "Exempt",
       "toastIva": "{{nombre}} VAT saved"
+    },
+    "vidriera": {
+      "filtro": "Storefront",
+      "filtros": {
+        "destacados": "★ Featured",
+        "ofertas": "On sale"
+      },
+      "destacar": "Feature on the home page (up to {{max}})",
+      "quitarDestacado": "Remove from featured",
+      "oferta": "Deal",
+      "estadoOferta": {
+        "vigente": "Active",
+        "programada": "Scheduled",
+        "vencida": "Expired"
+      }
+    },
+    "oferta": {
+      "titulo": "Deal: {{nombre}}",
+      "precioNormal": "Regular price",
+      "conIva": "(VAT included)",
+      "tipo": "Deal type",
+      "tipos": {
+        "PORCENTAJE": "% off",
+        "PRECIO_FINAL": "Final price"
+      },
+      "porcentaje": "Discount",
+      "precioFinal": "Final price with VAT",
+      "inicio": "From",
+      "fin": "Until",
+      "ayudaInicio": "Empty: starts now",
+      "ayudaFin": "Empty: never expires",
+      "quedaEn": "New price",
+      "noBaja": "The deal price must be lower than the regular price.",
+      "quitar": "Remove deal",
+      "guardar": "Save",
+      "guardando": "Saving..."
+    },
+    "carrusel": {
+      "titulo": "Home carousel",
+      "subtitulo": "Images are shown on the home page in this order.",
+      "nueva": "Add image",
+      "vacio": "There are no images yet. Meanwhile, the home page shows the default banner.",
+      "sinTitulo": "No title",
+      "oculta": "Hidden",
+      "subir": "Move up",
+      "bajar": "Move down",
+      "ocultar": "Hide",
+      "mostrar": "Show",
+      "eliminarTitulo": "Delete this image?",
+      "eliminarTexto": "It will be removed from the home carousel. This can't be undone.",
+      "nuevaTitulo": "New carousel image",
+      "editarTitulo": "Edit carousel image",
+      "imagen": "Image",
+      "ayudaImagen": "Best: landscape, 1600 × 500 px (JPG, PNG, WEBP or SVG). Text is shown on the left.",
+      "elegirImagen": "Click to choose an image",
+      "subiendo": "Uploading...",
+      "faltaImagen": "Upload an image for the carousel",
+      "muyGrande": "The image is larger than {{mb}} MB",
+      "tituloCampo": "Title",
+      "subtituloCampo": "Subtitle",
+      "enlace": "Link",
+      "ayudaEnlace": "Optional. A store page (e.g. /productos?oferta=true or /productos?categoria=3) or a URL.",
+      "visible": "Show on the home page",
+      "toast": {
+        "creada": "Image added to the carousel",
+        "guardada": "Changes saved",
+        "eliminada": "Image removed from the carousel"
+      }
+    },
+    "ayudaNuevoIngreso": "Shows the new arrival logo in the store and adds it to \"New arrivals\" on the home page",
+    "armados": {
+      "titulo": "Recommended builds",
+      "subtitulo": "They're shown in the builder guide for people who don't know where to start.",
+      "verGuia": "See in the store",
+      "nuevo": "New build",
+      "vacio": "There are no recommended builds. Create one with \"New build\".",
+      "oculto": "Hidden",
+      "sinIngles": "No English translation",
+      "resumen_one": "{{count}} product · {{watts}} W",
+      "resumen_other": "{{count}} products · {{watts}} W",
+      "subir": "Move up",
+      "bajar": "Move down",
+      "ocultar": "Hide",
+      "mostrar": "Show",
+      "editarTextos": "Edit texts",
+      "editarComponentes": "Edit components",
+      "eliminarTitulo": "Delete recommended build",
+      "eliminarTexto": "\"{{nombre}}\" will be deleted. If you just don't want it shown in the guide, hide it instead.",
+      "avisoInvalido": "This build is no longer compatible or is missing components (a product's data may have changed). Edit its components.",
+      "avisoStock_one": "{{count}} component can't be purchased (out of stock or deactivated). The guide warns about it and suggests a replacement.",
+      "avisoStock_other": "{{count}} components can't be purchased (out of stock or deactivated). The guide warns about them and suggests replacements.",
+      "toast": {
+        "guardado": "Build saved",
+        "eliminado": "Build deleted"
+      },
+      "iconos": {
+        "maletin": "Briefcase",
+        "libro": "Book",
+        "joystick": "Gamepad",
+        "rayo": "Lightning",
+        "cohete": "Rocket",
+        "paleta": "Palette",
+        "televisor": "TV"
+      },
+      "form": {
+        "nuevoTitulo": "New recommended build",
+        "editarTitulo": "Edit recommended build",
+        "nombre": "Name",
+        "nombrePlaceholder": "Oficina",
+        "nombreEN": "Name in English",
+        "ayudaEN": "If left empty, the Spanish one is shown.",
+        "descripcion": "What it's for",
+        "ayudaDescripcion": "One or two simple sentences, for someone who doesn't know about hardware.",
+        "descripcionEN": "What it's for (English)",
+        "icono": "Icon",
+        "visible": "Visible in the guide",
+        "obligatorio": "This field is required"
+      }
     }
   },
   "captura": {
@@ -1005,7 +1183,8 @@
     "masImp": "+ tax",
     "impuestos": "Taxes",
     "sinImpuestos": "Without taxes",
-    "conImpuestos": "With taxes"
+    "conImpuestos": "With taxes",
+    "antes": "Was:"
   },
   "documentos": {
     "generarPresupuesto": "Generate quote",
@@ -1147,5 +1326,140 @@
     "vacioTitulo": "You don't have any favorite products yet",
     "vacioTexto": "Save the products you're interested in from the catalog to view them here.",
     "irCatalogo": "Explore catalog"
+  },
+  "visor": {
+    "titulo": "Product image",
+    "ampliar": "Enlarge image",
+    "acercar": "Zoom in",
+    "alejar": "Zoom out",
+    "restablecer": "Original size",
+    "cerrar": "Close",
+    "ayuda": "Mouse wheel, pinch or double-click to zoom · Drag to move · Esc to close"
+  },
+  "oferta": {
+    "badge": "{{porcentaje}}% OFF",
+    "terminaEl": "Ends on {{fecha}}"
+  },
+  "guia": {
+    "volverArmador": "Back to the PC builder",
+    "titulo": "What does each part do?",
+    "intro": "Building a PC is easier than it looks. Here we explain what each part does in plain words and what to keep in mind so they all fit together.",
+    "partesTitulo": "The parts of a PC",
+    "partesIntro": "Every PC has the same parts. What changes is how powerful each one is, depending on what you need.",
+    "cuantoNecesito": "How much do I need?",
+    "partes": {
+      "CPU": {
+        "nombre": "Processor (CPU)",
+        "comparacion": "The brain",
+        "que": "It does all the math: opens programs, runs games and tells every other part what to do. More cores help when doing many things at once.",
+        "cuanto": "For office or study, 6 cores is enough. For gaming or editing, go for a recent 6 to 8 core one."
+      },
+      "Motherboard": {
+        "nombre": "Motherboard",
+        "comparacion": "The backbone",
+        "que": "The board everything else plugs into. It decides which processor and memory you can use and how many drives fit.",
+        "cuanto": "It must match the processor. A bigger one (ATX) has more connections; a small one (mATX or Mini-ITX) fits in smaller cases."
+      },
+      "RAM": {
+        "nombre": "RAM memory",
+        "comparacion": "The work desk",
+        "que": "It holds what you're using right now. With too little RAM, the PC slows down when you open many programs or tabs.",
+        "cuanto": "16 GB for office, study and light games. 32 GB for current games. 64 GB for video editing and 3D."
+      },
+      "GPU": {
+        "nombre": "Graphics card (GPU)",
+        "comparacion": "The eyes",
+        "que": "It draws the image on your monitor. It's the most important part for gaming and helps a lot with video editing and 3D.",
+        "cuanto": "For office work you don't need one if the processor has built-in graphics. For gaming, the better the card, the higher the quality and smoothness."
+      },
+      "Almacenamiento": {
+        "nombre": "Storage",
+        "comparacion": "The closet",
+        "que": "Where the system, programs and your files stay saved even when the PC is off. An SSD makes everything start fast.",
+        "cuanto": "A 500 GB to 1 TB SSD is enough for most people. If you keep lots of videos or photos, add a large hard drive."
+      },
+      "Fuente": {
+        "nombre": "Power supply",
+        "comparacion": "The heart",
+        "que": "It takes power from the wall and delivers it to each part. A good power supply protects the whole system.",
+        "cuanto": "It needs more wattage than the PC uses, with some headroom. The builder tells you how many watts you need."
+      },
+      "Gabinete": {
+        "nombre": "Case",
+        "comparacion": "The house",
+        "que": "The box that protects everything and lets air flow to keep it cool. They come in large, medium and small sizes.",
+        "cuanto": "Your motherboard, graphics card and power supply must fit inside. Good airflow keeps everything cooler."
+      },
+      "Refrigeracion": {
+        "nombre": "Cooling",
+        "comparacion": "The air conditioning",
+        "que": "Coolers and fans that pull heat away from the processor and the case. A cool PC performs better and lasts longer.",
+        "cuanto": "Many processors include a cooler, which is enough for normal use. High-end ones don't: add one from the Cooling category."
+      }
+    },
+    "compatibilidad": {
+      "titulo": "What is compatibility?",
+      "intro": "Not every part fits with every other part. These are the most important rules:",
+      "reglas": {
+        "socket": {
+          "titulo": "The socket",
+          "texto": "It's the processor's \"plug\" on the motherboard. They must match: an AM5 processor only goes in an AM5 motherboard, and an LGA1700 one in an LGA1700 board."
+        },
+        "memoria": {
+          "titulo": "The RAM type",
+          "texto": "There's DDR4 and DDR5 memory and they aren't interchangeable. The motherboard accepts only one type and the processor has to support it."
+        },
+        "fuente": {
+          "titulo": "Power supply wattage",
+          "texto": "The power supply must deliver more watts than the system uses, with a safety margin. If it falls short, the PC can shut down on its own."
+        },
+        "tamano": {
+          "titulo": "Size",
+          "texto": "The motherboard, graphics card and power supply must fit in the case. Large graphics cards don't fit in every case."
+        }
+      },
+      "tranquiloTitulo": "Relax: the builder checks it for you.",
+      "tranquiloTexto": "At each step we only show parts that are compatible with what you already chose, we warn you if something doesn't fit and we suggest the power supply you need."
+    },
+    "pregunta": "What will you use the PC for?",
+    "preguntaAyuda": "Pick the option closest to how you'll use it and check out the build we recommend. All of them are compatible and built with products from our store.",
+    "irAlArmador": "Go to the PC builder",
+    "finalTitulo": "Prefer to pick every part yourself?",
+    "finalTexto": "In the builder you choose step by step and we only show what's compatible.",
+    "armados": {
+      "error": "Couldn't load the recommended builds",
+      "vacio": "There are no recommended builds yet. You can build your PC step by step in the builder.",
+      "total": "Total",
+      "conOfertas": "Includes current deals",
+      "potencia": "Estimated power draw: {{consumo}} W · recommended power supply: {{recomendada}} W or more",
+      "usar": "Use this build",
+      "usarYReemplazar": "Use with replacements",
+      "usarAyuda": "It's loaded into the builder: buy it as is or change any part you like.",
+      "usarAyudaReemplazo": "It's loaded into the builder with the suggested parts. It can't be purchased until the missing parts are replaced.",
+      "avisoTitulo_one": "{{count}} component isn't available.",
+      "avisoTitulo_other": "{{count}} components aren't available.",
+      "avisoTexto": "It can't be purchased as is: it has to be replaced. We suggest a compatible one.",
+      "estado": {
+        "SIN_STOCK": "Out of stock",
+        "STOCK_INSUFICIENTE": "Not enough stock",
+        "INACTIVO": "No longer for sale"
+      },
+      "reemplazo": "You can swap it for",
+      "sinReemplazo": "We couldn't find a compatible replacement: pick another one in the builder.",
+      "confirmarReemplazar": "You already have a build in progress in the builder. Do you want to replace it with this one?",
+      "toastCargado": "We loaded \"{{nombre}}\" into the builder",
+      "toastReemplazados_one": "We swapped {{count}} out-of-stock component for a compatible one",
+      "toastReemplazados_other": "We swapped {{count}} out-of-stock components for compatible ones",
+      "toastQuitados_one": "{{count}} component still needs to be chosen: we couldn't find a replacement",
+      "toastQuitados_other": "{{count}} components still need to be chosen: we couldn't find replacements",
+      "chipOferta": "Has parts on sale"
+    },
+    "volverArmados": "Back to recommended builds",
+    "armadosTitulo": "Not sure where to start?",
+    "armadosIntro": "Here are ready-made builds based on what you'll use the PC for. Pick one, load it into the builder and buy it as is or change whatever you like.",
+    "irGuia": "What does each part do? See the guide",
+    "siguienteTitulo": "Ready to choose?",
+    "siguienteTexto": "Check out the recommended builds or pick every part yourself in the builder.",
+    "verArmados": "See recommended builds"
   }
 }

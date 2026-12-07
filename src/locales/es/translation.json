@@ -58,6 +58,27 @@
       "armadoTexto": "Elegí cada componente y armamos tu equipo a medida.",
       "tecnicoTitulo": "Servicio técnico",
       "tecnicoTexto": "Reparación y mantenimiento de tus equipos."
+    },
+    "ofertas": "Ofertas",
+    "nuevosIngresos": "Nuevos ingresos",
+    "destacados": "Destacados",
+    "verTodos": "Ver todos →",
+    "carrusel": {
+      "titulo": "Novedades",
+      "slide": "{{actual}} de {{total}}",
+      "anterior": "Anterior",
+      "siguiente": "Siguiente",
+      "irA": "Ir a la imagen {{numero}}",
+      "verMas": "Ver más"
+    },
+    "gamer": {
+      "titulo": "Potenciá tu lado gamer",
+      "etiqueta": "Armado a medida",
+      "texto": "Armá tu PC gamer",
+      "descripcion": "Elegí cada componente y chequeamos la compatibilidad por vos.",
+      "boton": "Armar mi PC",
+      "guiaPregunta": "¿No sabés por dónde empezar?",
+      "guiaLink": "Mirá la guía y los armados recomendados"
     }
   },
   "footer": {
@@ -161,6 +182,8 @@
     "sinPerifericos": "No hay productos en esta categoría.",
     "verIncompatibles_one": "Ver {{count}} producto que no es compatible",
     "verIncompatibles_other": "Ver {{count}} productos que no son compatibles",
+    "verSinStock_one": "Ver {{count}} producto sin stock",
+    "verSinStock_other": "Ver {{count}} productos sin stock",
     "cargando": "Cargando…",
     "sugerida": "Sugerida",
     "elegido": "Elegido",
@@ -236,9 +259,9 @@
     "completaParaComprar": "Completá los componentes obligatorios para poder comprar.",
     "guardar": "Guardar armado",
     "guardando": "Guardando…",
-    "guardado": "Guardamos tu armado. Lo encontrás en tu perfil, arriba a la derecha, en «Mis armados PC».",
+    "guardado": "Guardamos tu armado. Lo encontrás en tu perfil, arriba a la derecha, en \"Mis armados PC\".",
     "guardarTitulo": "Guardar armado",
-    "guardarAyuda": "Después lo vas a encontrar en tu perfil (arriba a la derecha, donde está tu nombre), en «Mis armados PC».",
+    "guardarAyuda": "Después lo vas a encontrar en tu perfil (arriba a la derecha, donde está tu nombre), en \"Mis armados PC\".",
     "nombreArmado": "Nombre",
     "nombrePlaceholder": "Ej: PC para jugar",
     "errorGuardar": "No se pudo guardar el armado",
@@ -257,7 +280,30 @@
     "plataforma": "Para {{marca}}",
     "verDetalle": "Ver foto y descripción de {{nombre}}",
     "especificacionesTitulo": "Especificaciones",
-    "sinDescripcion": "Este producto no tiene descripción."
+    "sinDescripcion": "Este producto no tiene descripción.",
+    "guia": {
+      "titulo": "¿No sabés por dónde empezar?",
+      "texto": "Te armamos PCs recomendadas según para qué la vas a usar, listas para cargar con un clic.",
+      "boton": "Ver armados"
+    },
+    "recomendadoAdmin": {
+      "modoAdmin": "Modo administrador:",
+      "bannerNuevo": "estás eligiendo los componentes de un armado recomendado nuevo. Cuando esté completo, guardalo desde el resumen.",
+      "bannerEditando": "estás editando los componentes de \"{{nombre}}\". Guardá los cambios desde el resumen.",
+      "volver": "Volver a armados recomendados",
+      "titulo": "Armados recomendados (admin)",
+      "ayuda": "Guardá este armado para mostrarlo en la guía \"¿No sabés por dónde empezar?\".",
+      "editando": "Estás editando los componentes de \"{{nombre}}\".",
+      "guardarNuevo": "Guardar como armado recomendado",
+      "guardarComponentes": "Guardar componentes",
+      "cancelarEdicion": "Dejar de editar",
+      "completar": "Tiene que estar completo y sin incompatibilidades.",
+      "componentesGuardados": "Componentes de \"{{nombre}}\" guardados",
+      "creado": "Armado recomendado \"{{nombre}}\" creado"
+    },
+    "ofertas_one": "{{count}} en oferta",
+    "ofertas_other": "{{count}} en oferta",
+    "ahorras": "Ahorrás"
   },
   "servicioTecnico": {
     "titulo": "Servicio técnico",
@@ -436,6 +482,7 @@
     "precioMin": "Precio mín.",
     "precioMax": "Precio máx.",
     "enStock": "En stock",
+    "enOferta": "En oferta",
     "limpiar": "Limpiar filtros",
     "rangoInvalido": "El precio mínimo no puede ser mayor que el máximo"
   },
@@ -533,7 +580,8 @@
     "enCarrito": "En carrito",
     "agregando": "Agregando...",
     "agregar": "Agregar",
-    "errorAgregar": "No se pudo agregar"
+    "errorAgregar": "No se pudo agregar",
+    "nuevoIngreso": "Nuevo"
   },
   "admin": {
     "titulo": "Administrar productos",
@@ -554,7 +602,8 @@
       "precio": "Precio",
       "stock": "Stock",
       "estado": "Estado",
-      "acciones": "Acciones"
+      "acciones": "Acciones",
+      "nuevoIngreso": "Nuevo ingreso"
     },
     "activo": "Activo",
     "inactivo": "Inactivo",
@@ -585,7 +634,13 @@
       "guardado": "Cambios guardados en \"{{nombre}}\"",
       "eliminado": "Producto \"{{nombre}}\" eliminado",
       "activado": "\"{{nombre}}\" ahora se muestra en el catálogo",
-      "desactivado": "\"{{nombre}}\" ya no se muestra en el catálogo"
+      "desactivado": "\"{{nombre}}\" ya no se muestra en el catálogo",
+      "destacado": "\"{{nombre}}\" ahora está en Destacados",
+      "noDestacado": "\"{{nombre}}\" ya no está en Destacados",
+      "ofertaGuardada": "Oferta guardada en \"{{nombre}}\"",
+      "ofertaQuitada": "Se quitó la oferta de \"{{nombre}}\"",
+      "nuevoIngreso": "\"{{nombre}}\" quedó como nuevo ingreso",
+      "noNuevoIngreso": "\"{{nombre}}\" ya no es nuevo ingreso"
     },
     "form": {
       "tituloNuevo": "Nuevo producto",
@@ -654,7 +709,9 @@
       "finalEs": "Con IVA: {{final}} (lo que paga el cliente)",
       "netoEs": "Sin IVA: {{neto}}",
       "precioCargado": "El precio cargado es",
-      "pagaCliente": "Con IVA (paga el cliente)"
+      "pagaCliente": "Con IVA (paga el cliente)",
+      "nuevoIngresoSi": "Se muestra como nuevo",
+      "nuevoIngresoNo": "No se muestra como nuevo"
     },
     "ia": {
       "titulo": "Autocompletar con IA",
@@ -724,7 +781,9 @@
       "inicio": "Inicio",
       "usuarios": "Usuarios",
       "misCompras": "Mis compras",
-      "servicios": "Modificar servicios"
+      "servicios": "Modificar servicios",
+      "carrusel": "Carrusel del inicio",
+      "armados": "PCs recomendadas"
     },
     "inicio": {
       "titulo": "¿Qué querés hacer?",
@@ -732,7 +791,9 @@
       "servicioTecnico": "Responder las solicitudes de servicio técnico y actualizar su estado a medida que avanza la reparación.",
       "ventas": "Ver el listado de ventas realizadas, consultar el detalle de cada una y actualizar su estado.",
       "usuarios": "Consultar los usuarios registrados y habilitar o deshabilitar sus cuentas.",
-      "servicios": "Precios de los servicios que se venden con el armado (armado de PC, instalación de Windows y Office) y si se ofrecen o no."
+      "servicios": "Precios de los servicios que se venden con el armado (armado de PC, instalación de Windows y Office) y si se ofrecen o no.",
+      "carrusel": "Imágenes del carrusel de la página principal: subir, ordenar, ocultar o eliminar.",
+      "armados": "Armados listos de la guía \"¿No sabés por dónde empezar?\": crearlos, ordenarlos, ocultarlos y elegir sus componentes."
     },
     "esComponente": "Componente de PC",
     "st": {
@@ -920,6 +981,124 @@
       "opcionIvaIncluido": "IVA incluido",
       "opcionExento": "Exento",
       "toastIva": "Guardamos el IVA de {{nombre}}"
+    },
+    "vidriera": {
+      "filtro": "Vidriera",
+      "filtros": {
+        "destacados": "★ Destacados",
+        "ofertas": "En oferta"
+      },
+      "destacar": "Destacar en el inicio (máximo {{max}})",
+      "quitarDestacado": "Quitar de destacados",
+      "oferta": "Oferta",
+      "estadoOferta": {
+        "vigente": "Vigente",
+        "programada": "Programada",
+        "vencida": "Vencida"
+      }
+    },
+    "oferta": {
+      "titulo": "Oferta: {{nombre}}",
+      "precioNormal": "Precio normal",
+      "conIva": "(con IVA)",
+      "tipo": "Tipo de oferta",
+      "tipos": {
+        "PORCENTAJE": "% de descuento",
+        "PRECIO_FINAL": "Precio final"
+      },
+      "porcentaje": "Descuento",
+      "precioFinal": "Precio final con IVA",
+      "inicio": "Desde",
+      "fin": "Hasta",
+      "ayudaInicio": "Vacío: empieza ahora",
+      "ayudaFin": "Vacío: sin vencimiento",
+      "quedaEn": "Queda en",
+      "noBaja": "El precio de oferta tiene que ser menor al precio normal.",
+      "quitar": "Quitar oferta",
+      "guardar": "Guardar",
+      "guardando": "Guardando..."
+    },
+    "carrusel": {
+      "titulo": "Carrusel del inicio",
+      "subtitulo": "Las imágenes se muestran en la página principal en este orden.",
+      "nueva": "Agregar imagen",
+      "vacio": "Todavía no hay imágenes. Mientras tanto, el inicio muestra la portada de siempre.",
+      "sinTitulo": "Sin título",
+      "oculta": "Oculta",
+      "subir": "Subir",
+      "bajar": "Bajar",
+      "ocultar": "Ocultar",
+      "mostrar": "Mostrar",
+      "eliminarTitulo": "¿Eliminar esta imagen?",
+      "eliminarTexto": "Se quita del carrusel del inicio. Esta acción no se puede deshacer.",
+      "nuevaTitulo": "Nueva imagen del carrusel",
+      "editarTitulo": "Editar imagen del carrusel",
+      "imagen": "Imagen",
+      "ayudaImagen": "Ideal: horizontal, 1600 × 500 px (JPG, PNG, WEBP o SVG). El texto se muestra a la izquierda.",
+      "elegirImagen": "Hacé clic para elegir una imagen",
+      "subiendo": "Subiendo...",
+      "faltaImagen": "Subí una imagen para el carrusel",
+      "muyGrande": "La imagen pesa más de {{mb}} MB",
+      "tituloCampo": "Título",
+      "subtituloCampo": "Subtítulo",
+      "enlace": "Enlace",
+      "ayudaEnlace": "Opcional. Una página de la tienda (ej. /productos?oferta=true o /productos?categoria=3) o una URL.",
+      "visible": "Mostrar en el inicio",
+      "toast": {
+        "creada": "Imagen agregada al carrusel",
+        "guardada": "Cambios guardados",
+        "eliminada": "Imagen eliminada del carrusel"
+      }
+    },
+    "ayudaNuevoIngreso": "Muestra el logo de nuevo ingreso en la tienda y lo suma a \"Nuevos ingresos\" del inicio",
+    "armados": {
+      "titulo": "Armados recomendados",
+      "subtitulo": "Se muestran en la guía del armador para quienes no saben por dónde empezar.",
+      "verGuia": "Ver en la tienda",
+      "nuevo": "Nuevo armado",
+      "vacio": "No hay armados recomendados. Creá uno con \"Nuevo armado\".",
+      "oculto": "Oculto",
+      "sinIngles": "Sin traducción al inglés",
+      "resumen_one": "{{count}} producto · {{watts}} W",
+      "resumen_other": "{{count}} productos · {{watts}} W",
+      "subir": "Subir",
+      "bajar": "Bajar",
+      "ocultar": "Ocultar",
+      "mostrar": "Mostrar",
+      "editarTextos": "Editar textos",
+      "editarComponentes": "Editar componentes",
+      "eliminarTitulo": "Eliminar armado recomendado",
+      "eliminarTexto": "Se va a eliminar \"{{nombre}}\". Si solo querés que no se vea en la guía, ocultalo.",
+      "avisoInvalido": "Este armado ya no es compatible o le faltan componentes (puede que hayan cambiado los datos de un producto). Editá sus componentes.",
+      "avisoStock_one": "{{count}} componente no se puede comprar (sin stock o desactivado). En la guía se avisa y se sugiere un reemplazo.",
+      "avisoStock_other": "{{count}} componentes no se pueden comprar (sin stock o desactivados). En la guía se avisa y se sugiere un reemplazo.",
+      "toast": {
+        "guardado": "Armado guardado",
+        "eliminado": "Armado eliminado"
+      },
+      "iconos": {
+        "maletin": "Maletín",
+        "libro": "Libro",
+        "joystick": "Joystick",
+        "rayo": "Rayo",
+        "cohete": "Cohete",
+        "paleta": "Paleta",
+        "televisor": "Televisor"
+      },
+      "form": {
+        "nuevoTitulo": "Nuevo armado recomendado",
+        "editarTitulo": "Editar armado recomendado",
+        "nombre": "Nombre",
+        "nombrePlaceholder": "Oficina",
+        "nombreEN": "Nombre en inglés",
+        "ayudaEN": "Si lo dejás vacío, se muestra en español.",
+        "descripcion": "Para qué sirve",
+        "ayudaDescripcion": "Una o dos oraciones simples, para alguien que no sabe de hardware.",
+        "descripcionEN": "Para qué sirve (inglés)",
+        "icono": "Ícono",
+        "visible": "Visible en la guía",
+        "obligatorio": "Este campo es obligatorio"
+      }
     }
   },
   "captura": {
@@ -1008,7 +1187,8 @@
     "masImp": "+ imp.",
     "impuestos": "Impuestos",
     "sinImpuestos": "Sin impuestos",
-    "conImpuestos": "Con impuestos"
+    "conImpuestos": "Con impuestos",
+    "antes": "Antes:"
   },
   "documentos": {
     "generarPresupuesto": "Generar presupuesto",
@@ -1150,5 +1330,140 @@
     "vacioTitulo": "Todavía no tenés productos favoritos",
     "vacioTexto": "Guardá los productos que te interesen desde el catálogo para verlos acá.",
     "irCatalogo": "Explorar catálogo"
+  },
+  "visor": {
+    "titulo": "Imagen del producto",
+    "ampliar": "Ampliar imagen",
+    "acercar": "Acercar",
+    "alejar": "Alejar",
+    "restablecer": "Tamaño original",
+    "cerrar": "Cerrar",
+    "ayuda": "Rueda del mouse, pellizco o doble clic para hacer zoom · Arrastrá para mover · Esc para cerrar"
+  },
+  "oferta": {
+    "badge": "{{porcentaje}}% OFF",
+    "terminaEl": "Termina el {{fecha}}"
+  },
+  "guia": {
+    "volverArmador": "Volver al armador",
+    "titulo": "¿Qué hace cada pieza?",
+    "intro": "Armar una PC es más fácil de lo que parece. Acá te contamos qué hace cada pieza con palabras simples y qué hay que tener en cuenta para que todas encajen.",
+    "partesTitulo": "Las piezas de una PC",
+    "partesIntro": "Toda PC tiene las mismas partes. Cambia cuánto rinde cada una según lo que necesites.",
+    "cuantoNecesito": "¿Cuánto necesito?",
+    "partes": {
+      "CPU": {
+        "nombre": "Procesador (CPU)",
+        "comparacion": "El cerebro",
+        "que": "Hace todas las cuentas: abre programas, ejecuta los juegos y decide qué hace cada parte. Más núcleos sirven para hacer muchas cosas a la vez.",
+        "cuanto": "Para oficina o estudio alcanza con uno de 6 núcleos. Para juegos o edición conviene uno de 6 a 8 núcleos de última generación."
+      },
+      "Motherboard": {
+        "nombre": "Motherboard",
+        "comparacion": "La columna vertebral",
+        "que": "Es la placa donde se conecta todo lo demás. Define qué procesador y qué memoria podés usar y cuántos discos entran.",
+        "cuanto": "Tiene que ser compatible con el procesador. Una más grande (ATX) tiene más conexiones; una chica (mATX o Mini-ITX) entra en gabinetes más chicos."
+      },
+      "RAM": {
+        "nombre": "Memoria RAM",
+        "comparacion": "El escritorio de trabajo",
+        "que": "Guarda lo que estás usando en este momento. Con poca RAM la PC se pone lenta cuando abrís muchos programas o pestañas.",
+        "cuanto": "16 GB para oficina, estudio y juegos livianos. 32 GB para juegos actuales. 64 GB para edición de video y 3D."
+      },
+      "GPU": {
+        "nombre": "Placa de video (GPU)",
+        "comparacion": "Los ojos",
+        "que": "Dibuja la imagen en el monitor. Es la pieza más importante para jugar y ayuda mucho en edición de video y 3D.",
+        "cuanto": "Para oficina no hace falta si el procesador tiene video integrado. Para jugar, cuanto mejor la placa, más calidad y fluidez."
+      },
+      "Almacenamiento": {
+        "nombre": "Almacenamiento",
+        "comparacion": "El placard",
+        "que": "Es donde quedan guardados el sistema, los programas y tus archivos aunque apagues la PC. Un SSD hace que todo arranque rápido.",
+        "cuanto": "Un SSD de 500 GB a 1 TB alcanza para la mayoría. Si guardás muchos videos o fotos, sumá un disco rígido grande."
+      },
+      "Fuente": {
+        "nombre": "Fuente de alimentación",
+        "comparacion": "El corazón",
+        "que": "Toma la electricidad del enchufe y se la da a cada pieza. Una fuente buena protege todo el equipo.",
+        "cuanto": "Tiene que tener más potencia que lo que consume la PC, con margen. El armador te dice cuántos watts hacen falta."
+      },
+      "Gabinete": {
+        "nombre": "Gabinete",
+        "comparacion": "La casa",
+        "que": "Es la caja que protege todo y por donde circula el aire para enfriar. Hay grandes, medianos y chicos.",
+        "cuanto": "Tiene que entrar el motherboard, la placa de video y la fuente que elegiste. Uno con buena ventilación mantiene todo más fresco."
+      },
+      "Refrigeracion": {
+        "nombre": "Refrigeración",
+        "comparacion": "El aire acondicionado",
+        "que": "Coolers y ventiladores que sacan el calor del procesador y del gabinete. Una PC fresca rinde mejor y dura más.",
+        "cuanto": "Muchos procesadores traen su cooler, y es suficiente para un uso normal. Los más potentes no lo traen: sumá uno desde Refrigeración."
+      }
+    },
+    "compatibilidad": {
+      "titulo": "¿Qué es la compatibilidad?",
+      "intro": "No todas las piezas encajan entre sí. Estas son las reglas más importantes:",
+      "reglas": {
+        "socket": {
+          "titulo": "El socket",
+          "texto": "Es el \"enchufe\" del procesador en el motherboard. Tienen que ser el mismo: un procesador AM5 solo va en un motherboard AM5, y uno LGA1700 en uno LGA1700."
+        },
+        "memoria": {
+          "titulo": "El tipo de RAM",
+          "texto": "Hay memorias DDR4 y DDR5 y no son intercambiables. El motherboard acepta un solo tipo y el procesador tiene que soportarlo."
+        },
+        "fuente": {
+          "titulo": "La potencia de la fuente",
+          "texto": "La fuente tiene que dar más watts de los que consume el equipo, con un margen de seguridad. Si se queda corta, la PC se puede apagar sola."
+        },
+        "tamano": {
+          "titulo": "El tamaño",
+          "texto": "El motherboard, la placa de video y la fuente tienen que entrar en el gabinete. Las placas de video grandes no entran en todos."
+        }
+      },
+      "tranquiloTitulo": "Tranquilo: el armador lo chequea solo.",
+      "tranquiloTexto": "En cada paso te mostramos solo las piezas que son compatibles con lo que ya elegiste, te avisamos si algo no encaja y te sugerimos la fuente que hace falta."
+    },
+    "pregunta": "¿Para qué vas a usar la PC?",
+    "preguntaAyuda": "Elegí la opción que más se parezca a tu uso y mirá el armado que te recomendamos. Todos son compatibles y se arman con productos de la tienda.",
+    "irAlArmador": "Ir al armador",
+    "finalTitulo": "¿Preferís elegir cada pieza vos?",
+    "finalTexto": "En el armador elegís paso a paso y solo te mostramos lo que es compatible.",
+    "armados": {
+      "error": "No se pudieron cargar los armados recomendados",
+      "vacio": "Todavía no hay armados recomendados. Podés armar tu PC paso a paso en el armador.",
+      "total": "Total",
+      "conOfertas": "Incluye las ofertas vigentes",
+      "potencia": "Consumo estimado: {{consumo}} W · fuente recomendada: {{recomendada}} W o más",
+      "usar": "Usar este armado",
+      "usarYReemplazar": "Usar con los reemplazos",
+      "usarAyuda": "Se carga en el armador: lo comprás así o cambiás las piezas que quieras.",
+      "usarAyudaReemplazo": "Se carga en el armador con las piezas sugeridas. No se puede comprar hasta reemplazar lo que falta.",
+      "avisoTitulo_one": "{{count}} componente no está disponible.",
+      "avisoTitulo_other": "{{count}} componentes no están disponibles.",
+      "avisoTexto": "Así como está no se puede comprar: hay que reemplazarlo. Te sugerimos uno compatible.",
+      "estado": {
+        "SIN_STOCK": "Sin stock",
+        "STOCK_INSUFICIENTE": "No hay stock suficiente",
+        "INACTIVO": "Ya no está a la venta"
+      },
+      "reemplazo": "Lo podés cambiar por",
+      "sinReemplazo": "No encontramos un reemplazo compatible: elegí otro en el armador.",
+      "confirmarReemplazar": "Ya tenés un armado en curso en el armador. ¿Querés reemplazarlo por este?",
+      "toastCargado": "Cargamos \"{{nombre}}\" en el armador",
+      "toastReemplazados_one": "Cambiamos {{count}} componente sin stock por uno compatible",
+      "toastReemplazados_other": "Cambiamos {{count}} componentes sin stock por otros compatibles",
+      "toastQuitados_one": "Falta elegir {{count}} componente: no encontramos un reemplazo",
+      "toastQuitados_other": "Falta elegir {{count}} componentes: no encontramos reemplazos",
+      "chipOferta": "Tiene piezas en oferta"
+    },
+    "volverArmados": "Volver a los armados recomendados",
+    "armadosTitulo": "¿No sabés por dónde empezar?",
+    "armadosIntro": "Te dejamos armados listos según para qué vas a usar la PC. Elegís uno, lo cargás en el armador y lo comprás tal cual o le cambiás lo que quieras.",
+    "irGuia": "¿Qué hace cada pieza? Ver la guía",
+    "siguienteTitulo": "¿Listo para elegir?",
+    "siguienteTexto": "Mirá los armados recomendados o elegí cada pieza vos en el armador.",
+    "verArmados": "Ver armados recomendados"
   }
 }
