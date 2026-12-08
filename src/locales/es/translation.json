@@ -526,8 +526,17 @@
     "sinCuenta": "¿No tienes cuenta?",
     "registrate": "Regístrate aquí",
     "credencialesIncorrectas": "Credenciales incorrectas",
+
+    "INVALID_EMAIL_OR_PASSWORD": "Email o contraseña incorrectos",
+    "PASSWORD_TOO_SHORT": "La contraseña debe tener al menos 8 caracteres",
+    "INVALID_EMAIL": "Ingresá un correo electrónico válido",
+    "EMAIL_NOT_VERIFIED": "Debés verificar tu correo antes de iniciar sesión",
+    "DEFAULT": "No se pudo completar la operación. Intentá nuevamente.",
+    "NETWORK_ERROR": "No se puede conectar con el servidor, verificá tu internet",
     "deshabilitadaTitulo": "Tu cuenta está deshabilitada",
-    "deshabilitadaTexto": "Un administrador deshabilitó tu cuenta, por eso no podés ingresar. Si creés que es un error, comunicate con el comercio."
+    "deshabilitadaTexto": "Un administrador deshabilitó tu cuenta, por eso no podés ingresar. Si creés que es un error, comunicate con el comercio.",
+    "ocultarContrasena": "Ocultar contraseña",
+    "mostrarContrasena": "Mostrar contraseña"
   },
   "register": {
     "titulo": "Crear cuenta",
@@ -546,7 +555,13 @@
     "registrando": "Registrando...",
     "yaCuenta": "¿Ya tienes cuenta?",
     "iniciaSesion": "Inicia sesión aquí",
-    "error": "Error al crear la cuenta"
+    "error": "Error al crear la cuenta",
+    "INVALID_EMAIL_OR_PASSWORD": "Email o contraseña incorrectos",
+    "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL": "Ya existe una cuenta registrada con este email",
+    "PASSWORD_TOO_SHORT": "La contraseña debe tener al menos 8 caracteres",
+    "INVALID_EMAIL": "Ingresá un correo electrónico válido",
+    "EMAIL_NOT_VERIFIED": "Debés verificar tu correo antes de iniciar sesión",
+    "DEFAULT": "No se pudo completar la operación. Intentá nuevamente."
   },
   "logout": {
     "verificando": "Verificando sesión...",
