@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { SelectorProducto } from "./SelectorProducto";
 import Precio from "../Precio/Precio";
 import type { ProductoComparado } from "../../services/comparador.types";
@@ -60,13 +61,17 @@ export const SlotProducto = ({
           </div>
         ) : producto ? (
           <div className="flex flex-col gap-3 text-center h-full justify-between">
-            <div className="flex-1 flex items-center justify-center">
+            <Link
+              to={`/detalleProducto/${producto.id}`}
+              className="flex-1 flex items-center justify-center hover:opacity-80 transition-opacity"
+              title={producto.nombre}
+            >
               <ImagenProducto
                 src={producto.imagenUrl}
                 alt={producto.nombre}
                 className="max-h-28 max-w-full mx-auto object-contain p-2 rounded-lg bg-surface-alt/50"
               />
-            </div>
+            </Link>
             <div className="flex flex-col gap-1">
               <span className="text-[10px] font-bold text-accent uppercase truncate">
                 {producto.marca}
