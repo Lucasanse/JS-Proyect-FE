@@ -528,7 +528,10 @@
     "registrate": "Sign up here",
     "credencialesIncorrectas": "Incorrect credentials",
     "deshabilitadaTitulo": "Your account is disabled",
-    "deshabilitadaTexto": "An administrator disabled your account, so you can't sign in. If you think this is a mistake, please contact the store."
+    "deshabilitadaTexto": "An administrator disabled your account, so you can't sign in. If you think this is a mistake, please contact the store.",
+    "ocultarContrasena": "Hide password",
+    "mostrarContrasena": "Unhide password",
+    "NETWORK_ERROR": "Could not connect to the server. Please check your connection."
   },
   "register": {
     "titulo": "Create account",
