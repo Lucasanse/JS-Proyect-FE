@@ -4,13 +4,14 @@ import Precio from "../../components/Precio/Precio";
 import {
   obtenerVentaAdminPorId,
   actualizarEstadoVentaAdmin,
+  type VentaDetalleAdmin as VentaDetalle,
 } from "../../services/adminPedidos";
 import EstadoCompra from "../../components/EstadoCompra/EstadoCompra";
 import { ImagenProducto } from "../../components/ImagenProducto/ImagenProducto";
 
 export const VentaDetalleAdmin = () => {
   const { id } = useParams<{ id: string }>();
-  const [venta, setVenta] = useState<VentaDetalleAdmin | null>(null);
+  const [venta, setVenta] = useState<VentaDetalle | null>(null);
   const [cargando, setCargando] = useState(true);
 
   // Estados para el cambio de estado de la compra
@@ -77,9 +78,9 @@ export const VentaDetalleAdmin = () => {
               Datos del Cliente
             </h2>
             <p className="text-sm text-ink font-medium">
-              {venta.usuario.nombre} {venta.usuario.apellido}
+              {venta.usuario.nombreCompleto}
             </p>
-            <p className="text-sm text-muted">{venta.usuario.email}</p>
+            <p className="text-sm text-muted">{venta.usuario.correo}</p>
             <p className="text-xs text-muted mt-2">
               ID Usuario: {venta.usuario.id}
             </p>

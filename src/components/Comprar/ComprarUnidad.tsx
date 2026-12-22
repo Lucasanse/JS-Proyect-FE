@@ -1,5 +1,5 @@
 // ContenedorCompraUnidad.tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BotonMercadoPago } from "./BotonMercadoPago";
 import { urlCompraCarrito, urlCompraUnidad } from "../../services/api";

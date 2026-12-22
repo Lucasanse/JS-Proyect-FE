@@ -30,7 +30,7 @@ export default function Register() {
     setCargando(false);
 
     if (error) {
-      setErrorMsg(t(`register.${error.code}`) || error.message);
+      setErrorMsg(t(`register.${error.code}`) || error.message || "");
 
       return;
     }

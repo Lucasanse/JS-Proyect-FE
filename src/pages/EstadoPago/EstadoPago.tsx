@@ -1,5 +1,4 @@
 // PantallaEstadoPago.jsx
-import React from "react";
 import { useSearchParams, Link, useParams } from "react-router-dom";
 import { MensajeExito } from "../../components/Comprar/MensajeExito";
 import { MensajePendiente } from "../../components/Comprar/MensajePendiente";

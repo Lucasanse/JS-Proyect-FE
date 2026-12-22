@@ -35,7 +35,7 @@ export default function Login() {
     }
 
     if (error) {
-      setErrorMsg(t(`login.${error.code}`) || error.message);
+      setErrorMsg(t(`login.${error.code}`) || error.message || "");
       return;
     }
 

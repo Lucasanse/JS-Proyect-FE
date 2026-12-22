@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import { obtenerPedidos, type Compra } from "../../services/pedidos";
 import { useSession } from "../../services/auth-client";
 import Precio from "../../components/Precio/Precio";
-import AvisoCarrito from "../../components/AvisoCarrito/AvisoCarrito";
 import { AvisoRetiroLocal } from "../../components/AvisoDomicilio/AvisoDomicilio";
 import BotonDescarga from "../../components/Documentos/BotonDescarga";
 import EstadoCompra from "../../components/EstadoCompra/EstadoCompra";

@@ -1,4 +1,3 @@
-import i18n from "../locales";
 import { urlCompras } from "./api";
 
 // La interfaz para los productos que vienen dentro de la compra
