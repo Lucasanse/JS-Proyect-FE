@@ -1,15 +1,16 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import type {
-  VentaAdmin,
+  VentaDetalleAdmin,
   MetaPaginacion,
   FiltrosVenta,
 } from "../../services/adminPedidos";
 import { obtenerVentasAdmin } from "../../services/adminPedidos";
 import EstadoCompra from "../../components/EstadoCompra/EstadoCompra";
+import InsigniaElit from "../../components/InsigniaElit/InsigniaElit";
 
 export const VentasAdmin = () => {
-  const [ventas, setVentas] = useState<VentaAdmin[]>([]);
+  const [ventas, setVentas] = useState<VentaDetalleAdmin[]>([]);
   const [meta, setMeta] = useState<MetaPaginacion | null>(null);
   const [cargando, setCargando] = useState(true);
 
@@ -144,7 +145,12 @@ export const VentasAdmin = () => {
                   key={venta.idVenta}
                   className="border-b border-line hover:bg-surface-alt transition-colors"
                 >
-                  <td className="p-3 text-sm text-ink">#{venta.idVenta}</td>
+                  <td className="p-3 text-sm text-ink">
+                    <span className="flex items-center gap-2">
+                      #{venta.idVenta}
+                      {venta.detalles.some((d) => d.idElit !== null) && <InsigniaElit />}
+                    </span>
+                  </td>
                   <td className="p-3 text-sm text-muted">
                     {new Date(venta.fecha).toLocaleDateString()}
                   </td>

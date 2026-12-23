@@ -1,76 +1,38 @@
 // ContenedorCompraUnidad.tsx
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BotonMercadoPago } from "./BotonMercadoPago";
+import { usePago } from "./usePago";
 import { urlCompraCarrito, urlCompraUnidad } from "../../services/api";
 
+// totalVisto: el importe que el cliente tiene en pantalla. Si cambió, el BE avisa en vez de cobrar otro.
 interface PropsUnidad {
   idUsuario: string | undefined;
   idProducto: number;
   cantidad: number;
+  totalVisto: number;
 }
 
 export const ContenedorCompraCarrito = ({
   idUsuario,
   disabled,
+  totalVisto,
 }: {
   idUsuario: string | undefined;
   disabled: boolean;
+  totalVisto: number;
 }) => {
   const { t } = useTranslation();
-  const [cargando, setCargando] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const iniciarCompra = async () => {
-    setCargando(true);
-    setError(null);
-
-    try {
-      const respuesta = await fetch(urlCompraCarrito, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          usuario: { id: idUsuario },
-        }),
-      });
-
-      if (!respuesta.ok) {
-        throw new Error("errorConexion");
-      }
-
-      const data = await respuesta.json();
-      const urlDeMercadoPago = data.urlPago;
-
-      if (urlDeMercadoPago) {
-        window.location.href = urlDeMercadoPago;
-      } else {
-        throw new Error("errorLinkPago");
-      }
-    } catch (err) {
-      console.error("Error en la compra:", err);
-      setError(t("checkout.errores.falloIniciar"));
-    } finally {
-      setCargando(false);
-    }
-  };
+  const { pagar, cargando, error } = usePago(urlCompraCarrito);
 
   return (
     <div className="w-full">
       <BotonMercadoPago
-        onClick={iniciarCompra}
+        onClick={() => pagar({ usuario: { id: idUsuario }, totalVisto })}
         cargando={cargando}
         texto={t("checkout.boton.confirmarPedido")}
-        disabled={disabled}
+        disabled={disabled || cargando}
       />
-
-      {error && (
-        <p className="text-primary text-sm mt-2 text-center font-medium">
-          {error}
-        </p>
-      )}
+      <ErrorPago error={error} />
     </div>
   );
 };
@@ -79,62 +41,24 @@ export const ContenedorCompraUnidad = ({
   idUsuario,
   idProducto,
   cantidad,
+  totalVisto,
 }: PropsUnidad) => {
   const { t } = useTranslation();
-  const [cargando, setCargando] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const iniciarCompra = async () => {
-    setCargando(true);
-    setError(null);
-
-    try {
-      const respuesta = await fetch(urlCompraUnidad, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          usuario: { id: idUsuario },
-          producto: { idProducto: idProducto },
-          cantidad: cantidad,
-        }),
-      });
-
-      if (!respuesta.ok) {
-        throw new Error("errorConexion");
-      }
-
-      const data = await respuesta.json();
-      const urlDeMercadoPago = data.urlPago;
-
-      if (urlDeMercadoPago) {
-        window.location.href = urlDeMercadoPago;
-      } else {
-        throw new Error("errorLinkPago");
-      }
-    } catch (err) {
-      console.error("Error en la compra:", err);
-      setError(t("checkout.errores.falloIniciar"));
-    } finally {
-      setCargando(false);
-    }
-  };
+  const { pagar, cargando, error } = usePago(urlCompraUnidad);
 
   return (
     <div className="w-full">
       <BotonMercadoPago
-        onClick={iniciarCompra}
+        onClick={() => pagar({ usuario: { id: idUsuario }, producto: { idProducto }, cantidad, totalVisto })}
         cargando={cargando}
         texto={t("checkout.boton.comprarAhora")}
       />
-
-      {error && (
-        <p className="text-primary text-sm mt-2 text-center font-medium">
-          {error}
-        </p>
-      )}
+      <ErrorPago error={error} />
     </div>
   );
 };
+
+function ErrorPago({ error }: { error: string | null }) {
+  if (!error) return null;
+  return <p className="text-primary text-sm mt-2 text-center font-medium">{error}</p>;
+}

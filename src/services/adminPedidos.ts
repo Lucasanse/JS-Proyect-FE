@@ -23,7 +23,7 @@ export type MetaPaginacion = {
 };
 
 export type RespuestaVentas = {
-  data: VentaAdmin[];
+  data: VentaDetalleAdmin[];
   meta: MetaPaginacion;
 };
 
@@ -40,12 +40,16 @@ export type ProductoVenta = {
   nombre: string;
   precio: number;
   imagenUrl: string | null;
+  proveedor?: { link: string | null } | null;
 };
 
 export type DetalleVenta = {
   idDetalleVenta: number;
   cantidad: number;
   precioUnitario: number;
+  // Si al momento de la venta era un producto del mayorista Elit (null = propio)
+  idElit: number | null;
+  codigoElit: string | null;
   // Un producto o un servicio del armador (armado de PC, instalación de Windows...)
   producto: ProductoVenta | null;
   servicio: { idServicio: number; nombre: string; precio: number } | null;

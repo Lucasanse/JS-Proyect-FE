@@ -22,6 +22,8 @@ import Desplegable from "./Desplegable";
 import SelectorMarca from "./SelectorMarca";
 import SeccionComponente from "./SeccionComponente";
 import AutocompletarIA from "./AutocompletarIA";
+import BotonComponenteIA from "./BotonComponenteIA";
+import { completarCon } from "./componente";
 import InputPrecio from "./InputPrecio";
 import PanelLote from "./PanelLote";
 import { estaCerrado, type FotoLote, type ItemLote } from "./lote";
@@ -338,6 +340,18 @@ export default function ProductoFormModal({ producto, categorias, onCerrar, onGu
     setMarcaNueva(s.idMarca ? null : s.marcaNueva);
     setErrores({});
     setErrorGeneral("");
+  };
+
+  // Ficha técnica con IA a partir del nombre y la descripción: completa solo lo que está vacío
+  const completarComponente = (s: NonNullable<SugerenciaProducto["componente"]>) => {
+    const c = completarCon(
+      { idTipo: campos.idTipoComponente, watts: campos.watts, wattsEstimados: false, valores },
+      s,
+    );
+    setCampos((prev) => ({ ...prev, idTipoComponente: c.idTipo, watts: c.watts }));
+    setValores(c.valores);
+    setTipoSugerido(false);
+    setErrores((prev) => ({ ...prev, idTipoComponente: undefined, watts: undefined }));
   };
 
   const agregarMarcaNueva = async () => {
@@ -811,6 +825,17 @@ export default function ProductoFormModal({ producto, categorias, onCerrar, onGu
             abierto={componenteAbierto}
             onCambiar={setComponenteAbierto}
           >
+            <BotonComponenteIA
+              datos={{
+                nombre: campos.nombre,
+                marca: marcas.find((m) => String(m.id) === campos.idMarca)?.nombre ?? "",
+                codigo: "",
+                descripcion: campos.descripcion,
+                idTipoComponente: campos.idTipoComponente ? Number(campos.idTipoComponente) : null,
+              }}
+              deshabilitado={ocupado}
+              onSugerencia={completarComponente}
+            />
             <SeccionComponente
               tipos={tipos}
               cargando={!datosListos}

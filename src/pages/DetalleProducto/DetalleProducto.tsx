@@ -405,6 +405,7 @@ export default function Detalles() {
                   idProducto={producto.id}
                   idUsuario={session?.user.id}
                   cantidad={cantidad}
+                  totalVisto={producto.precioFinal * cantidad}
                 />
               )}
             </div>

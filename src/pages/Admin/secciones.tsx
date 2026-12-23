@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import {
   IconoCaja,
+  IconoCamion,
   IconoCpu,
   IconoEtiqueta,
   IconoHerramienta,
@@ -27,6 +28,13 @@ export const SECCIONES_ADMIN: SeccionAdmin[] = [
     tituloKey: "admin.menu.productos",
     descripcionKey: "admin.inicio.productos",
     icono: <IconoCaja />,
+    disponible: true,
+  },
+  {
+    to: "proveedor",
+    tituloKey: "admin.menu.proveedor",
+    descripcionKey: "admin.inicio.proveedor",
+    icono: <IconoCamion />,
     disponible: true,
   },
   {

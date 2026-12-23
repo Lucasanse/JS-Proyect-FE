@@ -786,7 +786,8 @@
       "usuarios": "Users",
       "servicios": "Edit services",
       "carrusel": "Home carousel",
-      "armados": "Recommended PCs"
+      "armados": "Recommended PCs",
+      "proveedor": "Elit supplier"
     },
     "inicio": {
       "titulo": "What do you want to do?",
@@ -796,7 +797,8 @@
       "usuarios": "Browse registered users and enable or disable their accounts.",
       "servicios": "Prices of the services sold with a PC build (assembly, Windows and Office installation) and whether they are offered.",
       "carrusel": "Images of the home page carousel: upload, reorder, hide or delete.",
-      "armados": "Ready-made builds for the \"Not sure where to start?\" guide: create, sort and hide them, and choose their components."
+      "armados": "Ready-made builds for the \"Not sure where to start?\" guide: create, sort and hide them, and choose their components.",
+      "proveedor": "Browse the wholesaler catalog with costs and stock, and choose which products to sell and at what markup."
     },
     "esComponente": "PC component",
     "st": {
@@ -985,11 +987,102 @@
       "opcionExento": "Exempt",
       "toastIva": "{{nombre}} VAT saved"
     },
+    "componenteIA": {
+      "boton": "Component",
+      "completar": "Fill in with AI",
+      "completando": "Filling in...",
+      "completarTodos_one": "Fill in the missing one with AI",
+      "completarTodos_other": "Fill in the {{count}} missing ones with AI",
+      "progreso": "Filling in {{actual}} of {{total}}...",
+      "listo": "The missing data was filled in. Check it before saving.",
+      "sinDatos": "The AI found no reliable data for this model. Fill in what you know by hand.",
+      "sinConsumo": "The AI filled in some details but does not know the power draw. Enter it by hand.",
+      "noEs": "The AI does not recognize it as a PC component. You can choose the type yourself.",
+      "consumoEstimado": "Estimated from similar products in your store.",
+      "cargados": "{{cargados}} of {{total}} details",
+      "faltaConsumo": "power draw missing",
+      "sinCargar": "No component data",
+      "guardado": "Component data saved"
+    },
+    "proveedor": {
+      "insignia": "Comes from the Elit wholesaler. Customers do not see this mark.",
+      "sinFoto_one": "The photo of {{count}} product could not be copied. Add it from Catalog.",
+      "sinFoto_other": "The photos of {{count}} products could not be copied. Add them from Catalog.",
+      "titulo": "Elit supplier",
+      "subtitulo": "Choose which wholesaler products you want to sell and at what price",
+      "actualizado_one": "{{count}} product · updated {{fecha}}",
+      "actualizado_other": "{{count}} products · updated {{fecha}}",
+      "nuncaActualizado": "The catalog has not been fetched yet",
+      "consultas_one": "{{count}} request left this month",
+      "consultas_other": "{{count}} requests left this month",
+      "actualizar": "Update catalog",
+      "actualizando": "Updating...",
+      "sinConfigurar": "Set ELIT_USER_ID and ELIT_TOKEN in the backend .env to fetch the catalog.",
+      "errorSincronizacion": "The catalog could not be updated:",
+      "buscar": "Search by name, brand or code...",
+      "marca": "Brand",
+      "todasMarcas": "All brands",
+      "conStock": "In stock only",
+      "filtro": {
+        "todos": "All",
+        "sin_publicar": "Not published",
+        "publicados": "In my store"
+      },
+      "vacio": "The catalog is empty. Press \"Update catalog\" to fetch it.",
+      "seleccionar": "Select {{nombre}}",
+      "seleccionados_one": "{{count}} product selected",
+      "seleccionados_other": "{{count}} products selected",
+      "limpiar": "Clear selection",
+      "costo": "Cost before VAT",
+      "noPublicado": "Not in your store",
+      "noPublicable": "Cannot be published: the cost is missing or VAT is not 21% or 10.5%",
+      "conMargen": "{{margen}}% markup",
+      "precioFijo": "Fixed price",
+      "bajoCosto": "Below cost",
+      "discontinuado": "No longer sold by Elit",
+      "cambiarPrecio": "Change price",
+      "dejarDeVender": "Stop selling",
+      "volverAVender": "Sell again",
+      "publicar": "Publish to store",
+      "publicando": "Publishing...",
+      "publicarTitulo_one": "Publish {{count}} product",
+      "publicarTitulo_other": "Publish {{count}} products",
+      "margenTodos": "Markup for all",
+      "categoriaTienda": "Store category",
+      "elegiCategoria": "Choose the category (at Elit: {{categoria}})",
+      "faltanDatos": "Fill in the details marked in red.",
+      "algunosFallaron_one": "{{count}} product could not be published. The rest are already in the store.",
+      "algunosFallaron_other": "{{count}} products could not be published. The rest are already in the store.",
+      "modo": "How the price is calculated",
+      "modos": {
+        "MARGEN": "Markup (%)",
+        "FIJO": "Final price"
+      },
+      "ayudaModo": {
+        "MARGEN": "The price changes automatically when Elit's cost changes.",
+        "FIJO": "The price stays the same even if Elit's cost changes. In dollars, it follows the exchange rate."
+      },
+      "margen": "Markup percentage",
+      "moneda": "Price currency",
+      "precioInvalido": "Enter a valid value",
+      "seVendeA": "Sells for",
+      "conIva": "incl. VAT",
+      "ganas": "you earn {{monto}} before VAT",
+      "perdes": "you lose {{monto}} before VAT",
+      "guardar": "Save price",
+      "guardando": "Saving...",
+      "toastPublicados_one": "{{count}} product published",
+      "toastPublicados_other": "{{count}} products published",
+      "toastPrecio": "Price updated",
+      "toastActualizado": "Elit catalog updated",
+      "ultimaVez": "Elit updated {{fecha}}"
+    },
     "vidriera": {
       "filtro": "Storefront",
       "filtros": {
         "destacados": "★ Featured",
-        "ofertas": "On sale"
+        "ofertas": "On sale",
+        "elit": "Elit"
       },
       "destacar": "Feature on the home page (up to {{max}})",
       "quitarDestacado": "Remove from featured",
@@ -1149,6 +1242,8 @@
       "cargando": "Loading secure link..."
     },
     "errores": {
+      "sinStock": "There is not enough stock anymore. We updated the available quantities: check them and confirm again.",
+      "precioCambio": "The price just changed. You are now seeing the updated one: check it and confirm again.",
       "falloIniciar": "Could not initiate payment. Please try again."
     }
   },

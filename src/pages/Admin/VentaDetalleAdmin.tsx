@@ -7,6 +7,7 @@ import {
   type VentaDetalleAdmin as VentaDetalle,
 } from "../../services/adminPedidos";
 import EstadoCompra from "../../components/EstadoCompra/EstadoCompra";
+import InsigniaElit from "../../components/InsigniaElit/InsigniaElit";
 import { ImagenProducto } from "../../components/ImagenProducto/ImagenProducto";
 
 export const VentaDetalleAdmin = () => {
@@ -129,6 +130,12 @@ export const VentaDetalleAdmin = () => {
               </span>
             </div>
 
+            {venta.detalles.some((d) => d.idElit !== null) && venta.estado === "Pagado" && (
+              <p className="border-b border-orange-200 bg-orange-50 px-4 py-3 text-sm text-orange-900">
+                Este pedido tiene productos de Elit. No se piden solos: compralos en Elit antes de prepararlo.
+              </p>
+            )}
+
             <div className="divide-y divide-line">
               {venta.detalles.map((detalle) => (
                 <div
@@ -156,6 +163,22 @@ export const VentaDetalleAdmin = () => {
                           ? `ID Prod: ${detalle.producto.idProducto}`
                           : `Servicio #${detalle.servicio?.idServicio}`}
                       </p>
+                      {detalle.idElit !== null && (
+                        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted">
+                          <InsigniaElit />
+                          Código {detalle.codigoElit || detalle.idElit}
+                          {detalle.producto?.proveedor?.link && (
+                            <a
+                              href={detalle.producto.proveedor.link}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="font-medium text-secondary-dark hover:underline"
+                            >
+                              Ver en Elit
+                            </a>
+                          )}
+                        </p>
+                      )}
                     </div>
                   </div>
                   <div className="text-right">

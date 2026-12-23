@@ -20,6 +20,7 @@ export interface ProductoAdmin {
   nuevoIngreso: boolean; // logo de "nuevo ingreso" en la tienda
   oferta: OfertaAdmin | null; // oferta cargada (vigente, programada o vencida)
   categoria: { id: number; nombre: string };
+  proveedor: { codigo: string; link: string | null } | null; // viene del mayorista Elit (null = propio)
   traduccionEn: { nombre: string; descripcion: string } | null;
   componente: ComponenteAdmin | null; // null = no es un componente de PC
 }
@@ -95,7 +96,7 @@ export interface ProductoInput {
 
 export type FiltroEstado = "todos" | "activos" | "inactivos";
 
-export type FiltroVidriera = "destacados" | "ofertas";
+export type FiltroVidriera = "destacados" | "ofertas" | "elit";
 
 export interface FiltrosAdmin {
   q?: string;
@@ -149,6 +150,12 @@ export function listarProductosAdmin(filtros: FiltrosAdmin, signal?: AbortSignal
   if (filtros.filtro) params.set("filtro", filtros.filtro);
   return pedir<Paginado<ProductoAdmin>>(`?${params}`, { signal });
 }
+
+export const obtenerProductoAdmin = (id: number, signal?: AbortSignal) => pedir<ProductoAdmin>(`/${id}`, { signal });
+
+// Cambia solo los datos de componente de PC (null = no es un componente)
+export const guardarComponente = (id: number, componente: ProductoInput["componente"]) =>
+  pedir<ProductoAdmin>(`/${id}`, { method: "PATCH", body: JSON.stringify({ componente }) });
 
 // Si ya se llegó al máximo de destacados, el BE responde 409
 export const cambiarDestacado = (id: number, destacado: boolean) =>

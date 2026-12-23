@@ -361,6 +361,7 @@ function Resumen() {
         <ContenedorCompraCarrito
           idUsuario={session?.user.id}
           disabled={hayProblemasDeStock}
+          totalVisto={carrito.total}
         ></ContenedorCompraCarrito>
 
         {/* Presupuesto en PDF con lo que hay en el carrito, sin comprar */}

@@ -30,6 +30,16 @@ export function IconoCaja() {
   );
 }
 
+export function IconoCamion() {
+  return (
+    <Icono>
+      <path d="M2 5h12v12H2zM14 9h4l4 4v4h-8z" />
+      <circle cx="7" cy="18.5" r="2" />
+      <circle cx="17.5" cy="18.5" r="2" />
+    </Icono>
+  );
+}
+
 export function IconoRecibo() {
   return (
     <Icono>

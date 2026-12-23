@@ -12,6 +12,8 @@ interface Props {
   valores: Record<number, string>; // idAtributo -> valor
   errores: Record<string, string | undefined>;
   sugerido: boolean; // el tipo se eligió solo a partir de la categoría
+  prefijo?: string; // para los id de los inputs, si hay más de una sección en la misma pantalla
+  ayudaConsumo?: string; // reemplaza la ayuda del consumo
   onTipo: (idTipo: string) => void;
   onWatts: (watts: string) => void;
   onValor: (idAtributo: number, valor: string) => void;
@@ -28,6 +30,8 @@ export default function SeccionComponente({
   valores,
   errores,
   sugerido,
+  prefijo = "campo",
+  ayudaConsumo,
   onTipo,
   onWatts,
   onValor,
@@ -41,13 +45,13 @@ export default function SeccionComponente({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Campo
-          id="campo-idTipoComponente"
+          id={`${prefijo}-idTipoComponente`}
           label={t("admin.form.tipoComponente")}
           error={errores.idTipoComponente}
           ayuda={sugerido ? t("admin.form.tipoSugerido") : undefined}
         >
           <select
-            id="campo-idTipoComponente"
+            id={`${prefijo}-idTipoComponente`}
             value={idTipo}
             onChange={(e) => onTipo(e.target.value)}
             disabled={cargando}
@@ -65,15 +69,15 @@ export default function SeccionComponente({
 
         {tipo && (
           <Campo
-            id="campo-watts"
+            id={`${prefijo}-watts`}
             label={t("admin.form.consumo")}
             error={errores.watts}
-            ayuda={t("admin.form.consumoAyuda")}
+            ayuda={ayudaConsumo ?? t("admin.form.consumoAyuda")}
             requerido
           >
             <ConUnidad unidad="W">
               <input
-                id="campo-watts"
+                id={`${prefijo}-watts`}
                 type="number"
                 inputMode="numeric"
                 min="0"
@@ -82,7 +86,7 @@ export default function SeccionComponente({
                 value={watts}
                 onChange={(e) => onWatts(e.target.value)}
                 aria-invalid={!!errores.watts}
-                aria-describedby={errores.watts ? "campo-watts-error" : undefined}
+                aria-describedby={errores.watts ? `${prefijo}-watts-error` : undefined}
                 className={`${claseInput(errores.watts)} ${sinFlechas} pr-12`}
               />
             </ConUnidad>
@@ -98,9 +102,9 @@ export default function SeccionComponente({
           </legend>
           <div className="grid gap-3 sm:grid-cols-2">
             {tipo.atributos.map((a) => {
-              const id = `campo-atributo-${a.id}`;
+              const id = `${prefijo}-atributo-${a.id}`;
               const error = errores[`atributo-${a.id}`];
-              const listaId = a.opciones.length > 0 ? `opciones-${a.id}` : undefined;
+              const listaId = a.opciones.length > 0 ? `${prefijo}-opciones-${a.id}` : undefined;
               return (
                 <Campo key={a.id} id={id} label={a.nombre} error={error}>
                   <ConUnidad unidad={a.unidad}>

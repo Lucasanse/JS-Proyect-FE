@@ -46,6 +46,24 @@ async function formConFotos(archivos: File[]) {
 export const analizarFotos = async (archivos: File[], signal?: AbortSignal) =>
   pedir<SugerenciaProducto>("/analizar", { method: "POST", body: await formConFotos(archivos), signal });
 
+// Ficha técnica de un componente a partir del texto del producto, sin fotos
+export interface DatosComponenteIA {
+  nombre: string;
+  marca: string;
+  codigo: string; // SKU del fabricante
+  descripcion: string;
+  idTipoComponente: number | null; // si ya está elegido, la IA completa los datos de ese tipo
+}
+
+// null = la IA no lo reconoce como un componente de PC
+export async function sugerirComponente(datos: DatosComponenteIA) {
+  const { componente } = await pedir<Pick<SugerenciaProducto, "componente">>("/componente-ia", {
+    method: "POST",
+    body: JSON.stringify(datos),
+  });
+  return componente;
+}
+
 // Dónde está una foto que vino del celular: en la captura del BE, en la posición "indice"
 export interface OrigenFoto {
   token: string;

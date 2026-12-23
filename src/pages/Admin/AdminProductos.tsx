@@ -17,6 +17,8 @@ import { useToast } from "../../components/Toast/toastContext";
 import ProductoFormModal from "./ProductoFormModal";
 import EliminarProductoModal from "./EliminarProductoModal";
 import OfertaModal from "./OfertaModal";
+import { ActualizarElitEnCatalogo } from "./BotonActualizarElit";
+import InsigniaElit from "../../components/InsigniaElit/InsigniaElit";
 import Precio from "../../components/Precio/Precio";
 import { ImagenProducto } from "../../components/ImagenProducto/ImagenProducto";
 
@@ -32,7 +34,7 @@ function PrecioAdmin({ p }: { p: ProductoAdmin }) {
 }
 
 const ESTADOS: FiltroEstado[] = ["todos", "activos", "inactivos"];
-const FILTROS_VIDRIERA: FiltroVidriera[] = ["destacados", "ofertas"];
+const FILTROS_VIDRIERA: FiltroVidriera[] = ["destacados", "ofertas", "elit"];
 
 type ModalAbierto =
   | { tipo: "form"; producto: ProductoAdmin | null }
@@ -296,16 +298,19 @@ export default function AdminProductos() {
             {datos ? t("admin.cantidad", { count: datos.paginacion.total }) : t("admin.subtitulo")}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => setModal({ tipo: "form", producto: null })}
-          className="flex cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 py-2.5 font-semibold text-white shadow-sm transition-colors hover:bg-primary-dark"
-        >
-          <span aria-hidden className="text-lg leading-none">
-            +
-          </span>
-          {t("admin.nuevo")}
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          {filtro === "elit" && <ActualizarElitEnCatalogo onActualizado={recargar} />}
+          <button
+            type="button"
+            onClick={() => setModal({ tipo: "form", producto: null })}
+            className="flex cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 py-2.5 font-semibold text-white shadow-sm transition-colors hover:bg-primary-dark"
+          >
+            <span aria-hidden className="text-lg leading-none">
+              +
+            </span>
+            {t("admin.nuevo")}
+          </button>
+        </div>
       </header>
 
       {/* Filtros */}
@@ -522,6 +527,7 @@ function InfoProducto({ producto }: { producto: ProductoAdmin }) {
         <p className="line-clamp-2 font-semibold text-ink">{producto.nombre}</p>
         <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-muted">
           {producto.marca.nombre}
+          {producto.proveedor && <InsigniaElit />}
           {producto.traduccionEn && <span title={t("admin.tieneTraduccion")}>· EN</span>}
           {producto.componente && (
             <span

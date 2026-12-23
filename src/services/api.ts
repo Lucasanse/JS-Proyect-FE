@@ -8,6 +8,7 @@ export const urlProductoDetalle = `${BASE_URL}/api/productoDetalle`;
 export const urlCarrito = `${BASE_URL}/api/carrito`;
 export const urlAdmin = `${BASE_URL}/api/admin`;
 export const urlAdminProductos = `${urlAdmin}/productos`;
+export const urlAdminProveedor = `${urlAdmin}/proveedor`;
 export const urlServicioTecnico = `${BASE_URL}/api/servicio-tecnico`;
 export const urlAdminServicioTecnico = `${urlAdmin}/servicio-tecnico`;
 export const urlCompraUnidad = `${BASE_URL}/api/checkout/unidad`;

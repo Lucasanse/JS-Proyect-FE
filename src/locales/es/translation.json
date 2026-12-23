@@ -798,7 +798,8 @@
       "misCompras": "Mis compras",
       "servicios": "Modificar servicios",
       "carrusel": "Carrusel del inicio",
-      "armados": "PCs recomendadas"
+      "armados": "PCs recomendadas",
+      "proveedor": "Proveedor Elit"
     },
     "inicio": {
       "titulo": "¿Qué querés hacer?",
@@ -808,7 +809,8 @@
       "usuarios": "Consultar los usuarios registrados y habilitar o deshabilitar sus cuentas.",
       "servicios": "Precios de los servicios que se venden con el armado (armado de PC, instalación de Windows y Office) y si se ofrecen o no.",
       "carrusel": "Imágenes del carrusel de la página principal: subir, ordenar, ocultar o eliminar.",
-      "armados": "Armados listos de la guía \"¿No sabés por dónde empezar?\": crearlos, ordenarlos, ocultarlos y elegir sus componentes."
+      "armados": "Armados listos de la guía \"¿No sabés por dónde empezar?\": crearlos, ordenarlos, ocultarlos y elegir sus componentes.",
+      "proveedor": "Ver el catálogo del mayorista con costos y stock, elegir qué productos vender y con cuánta ganancia."
     },
     "esComponente": "Componente de PC",
     "st": {
@@ -997,11 +999,102 @@
       "opcionExento": "Exento",
       "toastIva": "Guardamos el IVA de {{nombre}}"
     },
+    "componenteIA": {
+      "boton": "Componente",
+      "completar": "Completar con IA",
+      "completando": "Completando...",
+      "completarTodos_one": "Completar con IA el que falta",
+      "completarTodos_other": "Completar con IA los {{count}} que faltan",
+      "progreso": "Completando {{actual}} de {{total}}...",
+      "listo": "Se completó lo que faltaba. Revisalo antes de guardar.",
+      "sinDatos": "La IA no encontró datos seguros de este modelo. Completá los que conozcas a mano.",
+      "sinConsumo": "La IA completó algunos datos, pero no conoce el consumo. Cargalo a mano.",
+      "noEs": "La IA no lo reconoce como un componente de PC. Podés elegir el tipo a mano.",
+      "consumoEstimado": "Estimado según productos parecidos de tu tienda.",
+      "cargados": "{{cargados}} de {{total}} datos",
+      "faltaConsumo": "falta el consumo",
+      "sinCargar": "Sin datos de componente",
+      "guardado": "Datos de componente guardados"
+    },
+    "proveedor": {
+      "insignia": "Viene del mayorista Elit. El cliente no ve esta marca.",
+      "sinFoto_one": "No se pudo copiar la foto de {{count}} producto. Cargala desde Catálogo.",
+      "sinFoto_other": "No se pudieron copiar las fotos de {{count}} productos. Cargalas desde Catálogo.",
+      "titulo": "Proveedor Elit",
+      "subtitulo": "Elegí qué productos del mayorista querés vender y a qué precio",
+      "actualizado_one": "{{count}} producto · actualizado el {{fecha}}",
+      "actualizado_other": "{{count}} productos · actualizado el {{fecha}}",
+      "nuncaActualizado": "Todavía no se trajo el catálogo",
+      "consultas_one": "queda {{count}} consulta este mes",
+      "consultas_other": "quedan {{count}} consultas este mes",
+      "actualizar": "Actualizar catálogo",
+      "actualizando": "Actualizando...",
+      "sinConfigurar": "Falta cargar ELIT_USER_ID y ELIT_TOKEN en el .env del backend para traer el catálogo.",
+      "errorSincronizacion": "No se pudo actualizar el catálogo:",
+      "buscar": "Buscar por nombre, marca o código...",
+      "marca": "Marca",
+      "todasMarcas": "Todas las marcas",
+      "conStock": "Solo con stock",
+      "filtro": {
+        "todos": "Todos",
+        "sin_publicar": "Sin publicar",
+        "publicados": "En mi tienda"
+      },
+      "vacio": "El catálogo está vacío. Tocá \"Actualizar catálogo\" para traerlo.",
+      "seleccionar": "Seleccionar {{nombre}}",
+      "seleccionados_one": "{{count}} producto seleccionado",
+      "seleccionados_other": "{{count}} productos seleccionados",
+      "limpiar": "Limpiar selección",
+      "costo": "Costo sin IVA",
+      "noPublicado": "No está en tu tienda",
+      "noPublicable": "No se puede publicar: falta el costo o el IVA no es 21% ni 10,5%",
+      "conMargen": "Ganancia {{margen}}%",
+      "precioFijo": "Precio fijo",
+      "bajoCosto": "Por debajo del costo",
+      "discontinuado": "Elit ya no lo vende",
+      "cambiarPrecio": "Cambiar precio",
+      "dejarDeVender": "Dejar de vender",
+      "volverAVender": "Volver a vender",
+      "publicar": "Publicar en la tienda",
+      "publicando": "Publicando...",
+      "publicarTitulo_one": "Publicar {{count}} producto",
+      "publicarTitulo_other": "Publicar {{count}} productos",
+      "margenTodos": "Ganancia para todos",
+      "categoriaTienda": "Categoría en la tienda",
+      "elegiCategoria": "Elegí la categoría (en Elit: {{categoria}})",
+      "faltanDatos": "Completá los datos marcados en rojo.",
+      "algunosFallaron_one": "No se pudo publicar {{count}} producto. Los demás ya están en la tienda.",
+      "algunosFallaron_other": "No se pudieron publicar {{count}} productos. Los demás ya están en la tienda.",
+      "modo": "Cómo se calcula el precio",
+      "modos": {
+        "MARGEN": "Ganancia (%)",
+        "FIJO": "Precio final"
+      },
+      "ayudaModo": {
+        "MARGEN": "El precio se actualiza automáticamente cuando cambia el costo de Elit.",
+        "FIJO": "El precio no cambia aunque cambie el costo de Elit. Si es en dólares, sigue la cotización."
+      },
+      "margen": "Porcentaje de ganancia",
+      "moneda": "Moneda del precio",
+      "precioInvalido": "Completá un valor válido",
+      "seVendeA": "Se vende a",
+      "conIva": "con IVA",
+      "ganas": "ganás {{monto}} sin IVA",
+      "perdes": "perdés {{monto}} sin IVA",
+      "guardar": "Guardar precio",
+      "guardando": "Guardando...",
+      "toastPublicados_one": "Se publicó {{count}} producto",
+      "toastPublicados_other": "Se publicaron {{count}} productos",
+      "toastPrecio": "Precio actualizado",
+      "toastActualizado": "Catálogo de Elit actualizado",
+      "ultimaVez": "Elit actualizado el {{fecha}}"
+    },
     "vidriera": {
       "filtro": "Vidriera",
       "filtros": {
         "destacados": "★ Destacados",
-        "ofertas": "En oferta"
+        "ofertas": "En oferta",
+        "elit": "Elit"
       },
       "destacar": "Destacar en el inicio (máximo {{max}})",
       "quitarDestacado": "Quitar de destacados",
@@ -1165,6 +1258,8 @@
       "cargando": "Cargando link seguro..."
     },
     "errores": {
+      "sinStock": "Ya no hay stock suficiente. Actualizamos las cantidades disponibles: revisalas y volvé a confirmar.",
+      "precioCambio": "El precio cambió recién. Ya ves el actualizado: revisalo y volvé a confirmar.",
       "falloIniciar": "No pudimos iniciar el pago. Por favor, intentá de nuevo."
     }
   },
