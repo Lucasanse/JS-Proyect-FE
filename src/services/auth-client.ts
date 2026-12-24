@@ -1,9 +1,16 @@
 // src/lib/auth-client.ts
 import { createAuthClient } from "better-auth/react";
 import { inferAdditionalFields } from "better-auth/client/plugins";
+import i18n from "../locales";
 
 export const authClient = createAuthClient({
   baseURL: "http://localhost:3000",
+  fetchOptions: {
+    // El backend lo usa para mandar los mails en el idioma de la página
+    onRequest: ({ headers }) => {
+      headers.set("X-Idioma", (i18n.resolvedLanguage || "es").slice(0, 2));
+    },
+  },
   plugins: [
     inferAdditionalFields({
       user: {
@@ -18,4 +25,12 @@ export const authClient = createAuthClient({
   ],
 });
 
-export const { signIn, signUp, signOut, useSession } = authClient;
+export const {
+  signIn,
+  signUp,
+  signOut,
+  useSession,
+  sendVerificationEmail,
+  requestPasswordReset,
+  resetPassword,
+} = authClient;

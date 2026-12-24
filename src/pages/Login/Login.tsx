@@ -1,8 +1,18 @@
 import { useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { signIn, useSession } from "../../services/auth-client";
 import { CODIGO_USUARIO_DESHABILITADO } from "../../services/adminUsuarios";
+import BotonGoogle from "../../components/BotonGoogle/BotonGoogle";
+import AvisoVerificarCorreo from "../../components/AvisoVerificarCorreo/AvisoVerificarCorreo";
+
+// Errores con los que Google vuelve a /login?error=...
+function claveErrorGoogle(codigo: string | null) {
+  if (!codigo || codigo === CODIGO_USUARIO_DESHABILITADO) return null;
+  if (codigo === "account_not_linked") return "login.googleCuentaExistente";
+  if (codigo === "access_denied") return "login.googleCancelado";
+  return "login.googleError";
+}
 
 export default function Login() {
   const { t } = useTranslation();
@@ -10,9 +20,18 @@ export default function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [errorMsg, setErrorMsg] = useState("");
+  const [searchParams] = useSearchParams();
+  const errorGoogle = searchParams.get("error");
+  const [errorMsg, setErrorMsg] = useState(() => {
+    const clave = claveErrorGoogle(errorGoogle);
+    return clave ? t(clave) : "";
+  });
   // Cuenta deshabilitada por un admin: se muestra un aviso aparte, no como error de credenciales
-  const [deshabilitada, setDeshabilitada] = useState(false);
+  const [deshabilitada, setDeshabilitada] = useState(
+    errorGoogle === CODIGO_USUARIO_DESHABILITADO,
+  );
+  // Correo que todavía no se confirmó: se ofrece mandar el mail de nuevo
+  const [sinVerificar, setSinVerificar] = useState("");
   const [cargando, setCargando] = useState(false);
 
   const [mostrarPassword, setMostrarPassword] = useState(false);
@@ -24,6 +43,7 @@ export default function Login() {
     e.preventDefault();
     setErrorMsg("");
     setDeshabilitada(false);
+    setSinVerificar("");
     setCargando(true);
 
     const { error } = await signIn.email({ email, password });
@@ -34,8 +54,14 @@ export default function Login() {
       return;
     }
 
+    if (error?.code === "EMAIL_NOT_VERIFIED") {
+      setSinVerificar(email);
+      return;
+    }
+
     if (error) {
-      setErrorMsg(t(`login.${error.code}`) || error.message || "");
+      // Si el codigo no tiene traduccion se muestra el mensaje general
+      setErrorMsg(t([`login.${error.code}`, "login.DEFAULT"]));
       return;
     }
 
@@ -68,6 +94,16 @@ export default function Login() {
               {t("login.deshabilitadaTitulo")}
             </p>
             <p className="mt-1">{t("login.deshabilitadaTexto")}</p>
+          </div>
+        )}
+
+        {sinVerificar && (
+          <div
+            role="alert"
+            className="mt-5 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200"
+          >
+            <p className="mb-2">{t("login.EMAIL_NOT_VERIFIED")}</p>
+            <AvisoVerificarCorreo key={sinVerificar} email={sinVerificar} />
           </div>
         )}
 
@@ -155,6 +191,13 @@ export default function Login() {
             </div>
           </div>
 
+          <Link
+            to="/olvide-contrasena"
+            className="block text-right text-sm text-accent hover:underline"
+          >
+            {t("login.olvidaste")}
+          </Link>
+
           <button
             type="submit"
             disabled={cargando}
@@ -163,6 +206,8 @@ export default function Login() {
             {cargando ? t("login.entrando") : t("login.entrar")}
           </button>
         </form>
+
+        <BotonGoogle onError={() => setErrorMsg(t("login.googleError"))} />
 
         <p className="mt-6 text-center text-sm text-secondary/80">
           {t("login.sinCuenta")}{" "}

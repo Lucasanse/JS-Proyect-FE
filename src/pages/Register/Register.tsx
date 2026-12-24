@@ -1,11 +1,15 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { signUp } from "../../services/auth-client";
+import { signUp, useSession } from "../../services/auth-client";
+import { URL_CORREO_VERIFICADO } from "../../services/enlacesCuenta";
+import BotonGoogle from "../../components/BotonGoogle/BotonGoogle";
+import AvisoVerificarCorreo from "../../components/AvisoVerificarCorreo/AvisoVerificarCorreo";
+import TarjetaCuenta from "../../components/TarjetaCuenta/TarjetaCuenta";
 
 export default function Register() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const { data: session } = useSession();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -13,7 +17,28 @@ export default function Register() {
   const [telefono, setTelefono] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [cargando, setCargando] = useState(false);
+  const [registrado, setRegistrado] = useState(false);
   const [mostrarPassword, setMostrarPassword] = useState(false);
+
+  // Igual que en el login: con la sesion abierta no tiene sentido registrarse
+  if (session) return <Navigate to="/logout" replace />;
+
+  if (registrado) {
+    return (
+      <TarjetaCuenta
+        titulo={t("cuenta.revisaCorreo")}
+        subtitulo={t("cuenta.registroEnviado", { email })}
+      >
+        <AvisoVerificarCorreo email={email} />
+        <Link
+          to="/login"
+          className="mt-6 inline-block text-sm font-semibold text-accent hover:underline"
+        >
+          {t("cuenta.volverLogin")}
+        </Link>
+      </TarjetaCuenta>
+    );
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,16 +51,19 @@ export default function Register() {
       password,
       direccion,
       telefono,
+      callbackURL: URL_CORREO_VERIFICADO,
     });
     setCargando(false);
 
     if (error) {
-      setErrorMsg(t(`register.${error.code}`) || error.message || "");
+      // Si el codigo no tiene traduccion se muestra el mensaje general
+      setErrorMsg(t([`register.${error.code}`, "register.DEFAULT"]));
 
       return;
     }
 
-    navigate("/");
+    // Para ingresar primero tiene que confirmar el correo
+    setRegistrado(true);
   };
 
   return (
@@ -60,13 +88,22 @@ export default function Register() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <div className="mt-6">
+          <BotonGoogle
+            separador="abajo"
+            onError={() => setErrorMsg(t("login.googleError"))}
+          />
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-secondary">
+            <label htmlFor="nombre" className="mb-1.5 block text-sm font-medium text-secondary">
               {t("register.nombre")}
             </label>
             <input
+              id="nombre"
               type="text"
+              autoComplete="name"
               placeholder={t("register.placeholderNombre")}
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -76,11 +113,13 @@ export default function Register() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-secondary">
+            <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-secondary">
               {t("register.email")}
             </label>
             <input
+              id="email"
               type="email"
+              autoComplete="email"
               placeholder={t("register.placeholderEmail")}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -90,13 +129,16 @@ export default function Register() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-secondary">
+            <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-secondary">
               {t("login.contrasena")}
             </label>
             <div className="relative">
               <input
+                id="password"
                 type={mostrarPassword ? "text" : "password"}
-                placeholder="********"
+                autoComplete="new-password"
+                minLength={8}
+                placeholder={t("register.placeholderContrasena")}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -153,11 +195,13 @@ export default function Register() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-secondary">
+            <label htmlFor="direccion" className="mb-1.5 block text-sm font-medium text-secondary">
               {t("register.direccion")}
             </label>
             <input
+              id="direccion"
               type="text"
+              autoComplete="street-address"
               placeholder={t("register.placeholderDireccion")}
               value={direccion}
               onChange={(e) => setDireccion(e.target.value)}
@@ -166,11 +210,13 @@ export default function Register() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-secondary">
+            <label htmlFor="telefono" className="mb-1.5 block text-sm font-medium text-secondary">
               {t("register.telefono")}
             </label>
             <input
+              id="telefono"
               type="tel"
+              autoComplete="tel"
               placeholder={t("register.placeholderTelefono")}
               value={telefono}
               onChange={(e) => setTelefono(e.target.value)}

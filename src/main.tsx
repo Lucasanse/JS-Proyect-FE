@@ -12,6 +12,9 @@ import ArmadosRecomendados from "./pages/ArmarPc/ArmadosRecomendados.tsx";
 import ServicioTecnico from "./pages/ServicioTecnico/ServicioTecnico.tsx";
 import DetalleSolicitud from "./pages/ServicioTecnico/DetalleSolicitud.tsx";
 import Register from "./pages/Register/Register.tsx";
+import CorreoVerificado from "./pages/CorreoVerificado/CorreoVerificado.tsx";
+import OlvideContrasena from "./pages/OlvideContrasena/OlvideContrasena.tsx";
+import RestablecerContrasena from "./pages/RestablecerContrasena/RestablecerContrasena.tsx";
 import Logout from "./pages/Logout/Logout.tsx";
 import DetalleProducto from "./pages/DetalleProducto/DetalleProducto.tsx";
 import AdminInicio from "./pages/Admin/AdminInicio.tsx";
@@ -52,6 +55,9 @@ const router = createBrowserRouter([
       { path: "login", element: <Login /> },
       { path: "logout", element: <Logout /> },
       { path: "register", element: <Register /> },
+      { path: "correo-verificado", element: <CorreoVerificado /> },
+      { path: "olvide-contrasena", element: <OlvideContrasena /> },
+      { path: "restablecer-contrasena", element: <RestablecerContrasena /> },
       { path: "armar-pc", element: <ArmarPc /> },
       // "¿No sabés por dónde empezar?": armados recomendados y, aparte, la guía de qué hace cada pieza
       { path: "armar-pc/recomendados", element: <ArmadosRecomendados /> },
